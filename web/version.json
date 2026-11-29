@@ -1,6 +1,6 @@
 {
- "version": "2026.11.29-484076482848",
- "date": "2026-11-29T16:26:03Z",
+ "version": "2026.11.29-f3df6afc0225",
+ "date": "2026-11-29T16:54:35Z",
  "entree": "index.html",
  "modules": [
   "NV_MODULE_Academie.html",
@@ -18,6 +18,7 @@
   "NV_MODULE_Communautes.html",
   "NV_MODULE_Conditions.html",
   "NV_MODULE_Conteur.html",
+  "NV_MODULE_Copilote.html",
   "NV_MODULE_Cote.html",
   "NV_MODULE_Create.html",
   "NV_MODULE_Dashboard.html",
@@ -126,6 +127,10 @@
    "sha256": "e27f6b5a4d8e276eae2e37aba6e7a0af0e799357cfda4bbf7c122fcc124fbbd0",
    "taille": 1467325
   },
+  "NV_MODULE_Copilote.html": {
+   "sha256": "07be7abbcdcf1ec6b271337540790a0984aaa451499aec276745232a4e40e0a2",
+   "taille": 182684
+  },
   "NV_MODULE_Cote.html": {
    "sha256": "ae20507a660690a91a19a66a3eb793ada4d2497899c14d920c8cc5745bbe2bcd",
    "taille": 210765
@@ -163,8 +168,8 @@
    "taille": 324441
   },
   "NV_MODULE_Home.html": {
-   "sha256": "4ca0b8955494d7c6499a777a4f0bec12516409e5fb2ffffc49eaeaa3ab70ac1b",
-   "taille": 1893624
+   "sha256": "de55fe46e6c26e7e71d88b19320bb78789f7162ff2a7455555463302df46a51f",
+   "taille": 1896108
   },
   "NV_MODULE_Iris.html": {
    "sha256": "604d9deecae0485846a74d13c3627979761aefe7f936eb0a5f99520467fbb5d2",
