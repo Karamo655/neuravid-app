@@ -175,7 +175,8 @@ self.addEventListener('fetch', function(e){ var r = e.request, u; try{ u = new U
   if(r.method !== 'GET' || u.origin !== self.location.origin || !/\/cadeaux3d\/[0-9a-f_-]+\.webp$/i.test(u.pathname)) return;
   e.respondWith(copieVerifiee(r, NV_IMAGES_CACHE, u.origin + u.pathname, nomFichier(u))); });
 /* une page (ou un essai) peut demander de relire la carte tout de suite : {type:'nv_carte_relire'} */
-self.addEventListener('message', function(e){ var m = e.data || {}; if(m.type === 'nv_carte_relire'){ CARTE.lu = 0; e.waitUntil(lireCarte()); } });
+self.addEventListener('message', function(e){ var m = e.data || {}; if(m.type === 'nv_carte_relire'){ CARTE.lu = 0; var port = e.ports && e.ports[0];
+  e.waitUntil(lireCarte().then(function(){ if(port) try{ port.postMessage({type:'nv_carte_relue'}); }catch(x){} })); } });   /* 29 nov. 2026 : réponse pour la mise à jour automatique */
 /* les images 3D des cadeaux, gardées toutes une fois par le téléphone (14 nov. 2026) : seulement sur un bon réseau, 12 s après l'ouverture,
    une à la fois, seulement celles qui manquent ou qui ont changé (empreinte de version.json) */
 var CADEAUX_FAIT = false;
