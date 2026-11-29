@@ -1,6 +1,6 @@
 {
- "version": "2026.11.29-778a4b2eeaf3",
- "date": "2026-11-29T13:52:12Z",
+ "version": "2026.11.29-841ee8e6252f",
+ "date": "2026-11-29T14:29:36Z",
  "entree": "index.html",
  "modules": [
   "NV_MODULE_Academie.html",
@@ -67,244 +67,244 @@
  "config": "nv-config.js (exclu de l'empreinte : il change selon le déploiement)",
  "fichiers": {
   "NV_MODULE_Academie.html": {
-   "sha256": "148139bae7fb3a83780847fae86204d44c37fcc4dd7d8e97d6ff51ab33441705",
-   "taille": 429459
+   "sha256": "e68f780fb7e1fda337f1ab7dacef23572a037a1c5a03efbcd79c1652860415d0",
+   "taille": 375977
   },
   "NV_MODULE_Aines.html": {
-   "sha256": "a072fdfea47be4b3633043850300de8f5fd355ebad430e699a67ed46f21bb149",
-   "taille": 368744
+   "sha256": "8e875e04381222d0fb2bc2ca49c3a826f9a3872bc25ef190b5e2c18d60b318e2",
+   "taille": 317903
   },
   "NV_MODULE_Arena.html": {
-   "sha256": "5c02a68d187e18d0813aa27bbd8e537e082724f770101b03ff68902d98aa3bf7",
-   "taille": 2037396
+   "sha256": "8bc68fd2cb02560a66479aed38df5ec86f5206220246d4a6a5bcf0b7f2b33a14",
+   "taille": 1989311
   },
   "NV_MODULE_ArenaArts.html": {
-   "sha256": "7235873fae8643936ff64f9a9d29c03312e399d0b14a69b49eafcdbf4b1bfd5d",
-   "taille": 2120732
+   "sha256": "608d9a9a1935212a12a4bdd81822abbc590c64608988302b9f9d2ce0687435cc",
+   "taille": 1946802
   },
   "NV_MODULE_Artistes.html": {
-   "sha256": "3a151565e4a3fbb845bb43c6765da3bc6fdfdf2d15fd91626a526953b196770d",
-   "taille": 1374817
+   "sha256": "14a2603e51dfe4081fc9811ee936c5a4cf50b13195558a92395041572113b7cf",
+   "taille": 1333357
   },
   "NV_MODULE_Baobab.html": {
-   "sha256": "19151944510860cecdac960f5a0dea497d0e8013e1c6d4df740bbc20b91f6420",
-   "taille": 1855361
+   "sha256": "2461869d107bb2924cb5c7a64b96d400bc7f230fbaf04efdb5381b85a19488ee",
+   "taille": 1669562
   },
   "NV_MODULE_Baobab_leger.html": {
-   "sha256": "1551984ac485cc856ae6b4bc2d9cb0e73b10d08d7770c28c50d3d98034400708",
-   "taille": 884994
+   "sha256": "30e935678c0606453e390e019adedf689b2cc229107d6c2484297b2549534d14",
+   "taille": 699231
   },
   "NV_MODULE_Battle.html": {
-   "sha256": "7e68b66fb90d088d95fcc0d760fc014eaa3357dbaf19a5cc99daa21ae7d2f9bf",
-   "taille": 1557798
+   "sha256": "e2b0d192d52cb24c5b432cfda8062672eb97183ee77d132d704b379fe22cf9b3",
+   "taille": 1400644
   },
   "NV_MODULE_CallUniverse.html": {
-   "sha256": "df0a8c1e2cba0572fc7147fcfbf926151c324c1c188903b49eab60b3d7d2cc58",
-   "taille": 1792683
+   "sha256": "fb2dfdbc09933d26ebf7b95bf3b5528cfe16f44d2703178f9214f925da60a6db",
+   "taille": 1599151
   },
   "NV_MODULE_ChallengeUniverse.html": {
-   "sha256": "b4f8f36126e97d8e7e80f7ec7cd85a064eeeaab61211a0eb8f5071f1c9ba35cb",
-   "taille": 2041498
+   "sha256": "6aa1478e01836d3606b0534b6a1e34eb9b8a3b14252ee95f370fa4124f4558ba",
+   "taille": 1993254
   },
   "NV_MODULE_Champions.html": {
-   "sha256": "87d3034da7b24798b5db310cf3b027fd2e21598c402a32aae424b0ed45d4042b",
-   "taille": 456132
+   "sha256": "69ca5cff54969496b893eec58f8fff134875faaab67cdd3d9adb3f803dee4bb2",
+   "taille": 395266
   },
   "NV_MODULE_CinemaWorld.html": {
-   "sha256": "755ea2d4e44bef955f0403ae94bb7415339e84a808f2990fb2ff6be853bdf027",
-   "taille": 1179474
+   "sha256": "42e2867f13beba9d8848cf9a5983f2154123e81128735ab9c69d66740e545ff0",
+   "taille": 1023152
   },
   "NV_MODULE_Communautes.html": {
-   "sha256": "6173e696904ec87dde6053f2c5d88c665da320c4f856e775bebfbe58471085a7",
-   "taille": 390107
+   "sha256": "b5c8795fd317fb9dca8495b816b8752eb3535a70d4f3e8e029a904b95b653419",
+   "taille": 342329
   },
   "NV_MODULE_Conditions.html": {
-   "sha256": "c40c6ebd35d6f99931b750f8ef1c87a35db6fa2f9e536447d536a3d3cdd15ff8",
-   "taille": 496387
+   "sha256": "347cb689211c8ecf3c137f7209240f024dbba34db1b02b200b4f9e616c49ed07",
+   "taille": 468287
   },
   "NV_MODULE_Conteur.html": {
-   "sha256": "4a6e6937fb14a3df8ab8901f4f30305d859e9cd0e3107e6ea30c97ad628e7f55",
-   "taille": 1568794
+   "sha256": "e27f6b5a4d8e276eae2e37aba6e7a0af0e799357cfda4bbf7c122fcc124fbbd0",
+   "taille": 1467325
   },
   "NV_MODULE_Cote.html": {
-   "sha256": "bf88de7dcc2542a0fd4d11be53dda741afdb4fdb47a22c0da2634a458fcc75f4",
-   "taille": 260810
+   "sha256": "ae20507a660690a91a19a66a3eb793ada4d2497899c14d920c8cc5745bbe2bcd",
+   "taille": 210765
   },
   "NV_MODULE_Create.html": {
-   "sha256": "17dfc5c1e37d547bc60bb05d5412ba7b3a83c64116441f86ba9299395184aa2d",
-   "taille": 2309198
+   "sha256": "10d079e7b73861e5df32567257420b119270d6aca83014e462062d9a513fede2",
+   "taille": 2037600
   },
   "NV_MODULE_Dashboard.html": {
-   "sha256": "8da3ea7d37336508fbfea9edde410b8a91cdc81e250f3d4d04e58b435978186c",
-   "taille": 499570
+   "sha256": "c9e120207a5292ce705277e9fd482dd3eaa39dffccf80b3cc23509949d5a3471",
+   "taille": 439776
   },
   "NV_MODULE_Entree.html": {
-   "sha256": "5d050fbc78aac11730e79bc51b1dd474a19f7332958ddb5ae1fff69298e48ca2",
-   "taille": 670134
+   "sha256": "8038a672527853789308e00f267cf86bdb8f8f6d70a3b118be38230940168d24",
+   "taille": 615031
   },
   "NV_MODULE_Etendard.html": {
-   "sha256": "76288a2f5fcdf800bfe8137d0a177b039677e80f06b025c9e727449cf4676e0e",
-   "taille": 1222649
+   "sha256": "1c2e589174239661cd585b4d6359d0c977a8d7c807cf3a9a30bc668c3514c7ff",
+   "taille": 1125423
   },
   "NV_MODULE_Etendard_leger.html": {
-   "sha256": "cd03c8321d0ce2b90d42764a7241f3136a65f1a2652d3065d53d258e3907ad2a",
-   "taille": 443619
+   "sha256": "312c590a4b2bb0a9e4d4346162aeb7321ac8521e331d87f31a3b86ceb34cf301",
+   "taille": 346389
   },
   "NV_MODULE_Events.html": {
-   "sha256": "1ebfc51fa877bf51c0009e879b915df89014fa608d318bc11bf5544fb39274cc",
-   "taille": 1800041
+   "sha256": "5dd8e74819092ade1f3cf0b83bc18a62ac89ae3ab8d616d5028dc7715a23b44a",
+   "taille": 1648779
   },
   "NV_MODULE_Festival.html": {
-   "sha256": "1352160c4d445e3b734493a1b38a10841879b8f3e2e2a12f851639eb00bb489f",
-   "taille": 358659
+   "sha256": "8018da1c834626511c2c180fe9b4a95322a2c95c4ab86a9c472df0bed25fede2",
+   "taille": 303854
   },
   "NV_MODULE_Griot.html": {
-   "sha256": "49b13e85ad4e48e5f693b9969852170c60483fd41038e5e0c271bece0c9301ab",
-   "taille": 391692
+   "sha256": "36215b73ea04892996acd4db4939b960fa77d22f00761ebf03e4d0d913e6242e",
+   "taille": 324441
   },
   "NV_MODULE_Home.html": {
-   "sha256": "d2ab3a754f5e1a0afc4784e6e61a3621aecde8b375c78ac157895c7a7ae0beac",
-   "taille": 1945681
+   "sha256": "4ca0b8955494d7c6499a777a4f0bec12516409e5fb2ffffc49eaeaa3ab70ac1b",
+   "taille": 1893624
   },
   "NV_MODULE_Iris.html": {
-   "sha256": "7ddfa292430544d78d4d1969dabd646c31454fc7cbd9f41384bf4f5eaa7e0bce",
-   "taille": 1277557
+   "sha256": "2a711373dc268a077fef38630010a23b07fc4156ccf1388e2e47812265e7ae7b",
+   "taille": 1160985
   },
   "NV_MODULE_Live.html": {
-   "sha256": "96a477df420576b46071a4cf843de43167c6f8843b72b64ae2e706fd50229611",
-   "taille": 2751145
+   "sha256": "b0ab03c23414290e5c8336ae8b65a33bedf89f41383eec861adb67a1696d7a57",
+   "taille": 2527616
   },
   "NV_MODULE_Live_leger.html": {
-   "sha256": "d37c8102e83ca779ca4a1deb2665cca93b81a6905951acfc1ff0a63f36920740",
-   "taille": 2751163
+   "sha256": "6d81b8e07e1846354fb60660b715c018e29103fa23d2e99f59122dd05697ee46",
+   "taille": 2527634
   },
   "NV_MODULE_LoveUniverse.html": {
-   "sha256": "82910598776802d2016b01bba7e6a46b92e36d6f07af78dcfae3810c6e7af4cb",
-   "taille": 1625629
+   "sha256": "6b497d8662f2b500d65b41f2dd0e9bed8a7a39f02fb187eefce1ccac207a5151",
+   "taille": 1446484
   },
   "NV_MODULE_Marche.html": {
-   "sha256": "8fe4bb969faeb2a89cbe37416186610f34bfc95335fa88323dd1b78968beec99",
-   "taille": 435091
+   "sha256": "9d7d15d6f10bdca05d756e3ec55bc98f0ba0878c067fd23b4e97aaed6f3ae730",
+   "taille": 377369
   },
   "NV_MODULE_MissMaster.html": {
-   "sha256": "4d0dda242c32c5f9727cd2568782d8601176f26c7e8e9d07f59d1bee6d37d74e",
-   "taille": 1082880
+   "sha256": "18a4c76a818d7442bc92715dd2559fe63d8513bb57c0e370ec7c1dc297125141",
+   "taille": 1041418
   },
   "NV_MODULE_Notifications.html": {
-   "sha256": "ac53cb3cf22ac01da637ec87db350eb9d0b2674151a2e3bf93e539a25b231cb0",
-   "taille": 793130
+   "sha256": "e92f64e67fe489a8de5b114d1ea2cff1cf60c9099407fc67997fc3654558b6b6",
+   "taille": 710917
   },
   "NV_MODULE_Orbite.html": {
-   "sha256": "35a2afcac2afe0ea857e57068d299c38f769b0afc705db0b60dedca7827f167f",
-   "taille": 1581247
+   "sha256": "14aa9645832caf79e83f4ef6eb5cf3d9864881a5e7d6c5baa9dd58e6c8f8f3df",
+   "taille": 1366326
   },
   "NV_MODULE_Pagne.html": {
-   "sha256": "185fe8feef27c907a19c820057b411ad18dae1704a48a2e4eef3947d9ef73636",
-   "taille": 311888
+   "sha256": "2da5bb40f51cbdd6f8a330460e7b3d87f35a96abe4bb33a844da1ad123b7ea51",
+   "taille": 254098
   },
   "NV_MODULE_Passeport.html": {
-   "sha256": "42f6f34c02e187688ce2251dd2943e64865cec98e8ed80a90f846ebfca6d02b3",
-   "taille": 619350
+   "sha256": "6cfe2a566873d8c8df8e9cc3ac53ec4670795d9d462b8d41faa829c386839209",
+   "taille": 547753
   },
   "NV_MODULE_Phare.html": {
-   "sha256": "375ee4100439824bb9b765cebb43c852416f556f71653517740feb7be288901c",
-   "taille": 914689
+   "sha256": "acea9c4e3e71404788e7578c374f990b40d8abb1ba7c116fed2fd6b284ab15e8",
+   "taille": 808288
   },
   "NV_MODULE_Phare_leger.html": {
-   "sha256": "e0cf83a2235fc77e688dbb2b1fff1e994bf946a4f8061abb2d360a2f5ac6f6b4",
-   "taille": 507700
+   "sha256": "97abe83f6ab88cc34c01df52aec0081f48e9087480dabfa3bdcd8fa09ef5c5af",
+   "taille": 401295
   },
   "NV_MODULE_Player.html": {
-   "sha256": "496fed6d4b77dc1f0f1a714bce82e03661f7b6451a0629f5c1d2e888caff9ba0",
-   "taille": 69348
+   "sha256": "916b0c67314eff86cf46cf49eea9a1a4e0b18feceb37499aafce52611a4b44cc",
+   "taille": 52248
   },
   "NV_MODULE_Presse.html": {
-   "sha256": "ca397e7cc0f4d5297faca70937131e9c412a9933d519bbedf04662e1d1d37083",
-   "taille": 322018
+   "sha256": "54970f849600ea416474918373769a148fe75da873b41b0ca602048fd2efa460",
+   "taille": 283493
   },
   "NV_MODULE_Profile.html": {
-   "sha256": "fb7f17ad7b45d73fadfffda8f358526470b10210820a1ce3cdd40d2cbf5a064d",
-   "taille": 1137051
+   "sha256": "880a3e603436512b2b18ac1c806092c9ec57aeb3789b50db1aad32e0f890dac2",
+   "taille": 1016799
   },
   "NV_MODULE_Progres.html": {
-   "sha256": "6934eb563284150d709db3df4bc4867ab234a6ed38b40013df0d5f7c9652b286",
-   "taille": 294854
+   "sha256": "6cd521838ca5bf1247618e3348a901e6ed6fae22c5fd08cb40b86fb0545a0954",
+   "taille": 245293
   },
   "NV_MODULE_Projecteur.html": {
-   "sha256": "5ec8b414e227be5da7b868a583982dbdcef806cedb9751d3155bdf5cf1cc8dce",
-   "taille": 317706
+   "sha256": "390796c8e382ecac575094dede2c7c58d2c4148bebee28ed3cc55080020346a4",
+   "taille": 277591
   },
   "NV_MODULE_Recolte.html": {
-   "sha256": "1a285e571f8a44573c9d194349cd8eaa0fa50f98ccd6405d011c14bf30c1c646",
-   "taille": 1639489
+   "sha256": "3bc2756838611dd50100dd4b65944da7e50d81ecea1e8f6a2f4ee583c1adc139",
+   "taille": 1508410
   },
   "NV_MODULE_Recolte_leger.html": {
-   "sha256": "f19f3d9f0e505b59acaa142c2874d48cca2209c17355bc0e7c0ef0b310638f26",
-   "taille": 612584
+   "sha256": "3662e0d1b906ffa0d55652815ee2e8ae654de45a4ecc0fdcc66cc3431bf93bc4",
+   "taille": 481537
   },
   "NV_MODULE_Reglages.html": {
-   "sha256": "2d00f7e64bf751aaf4e9f9261396e87c696884b6348c056cf5baa5c406e748e6",
-   "taille": 830644
+   "sha256": "5dcfa68fca8ce60ea303ccaa84fc8943241ab6305e88f9b27719b92e7b869412",
+   "taille": 748439
   },
   "NV_MODULE_Report.html": {
-   "sha256": "fb98baab344a4eaf1d246f50d81d1a925424f302de2aaa9fcb73318c8b7e2173",
-   "taille": 135354
+   "sha256": "042cb2911ad3819763559614ce6b7f224ed77f5a72ce9d174792e49033ab122c",
+   "taille": 120081
   },
   "NV_MODULE_Revelation.html": {
-   "sha256": "5df68101b7c7624db6c47256b4f4951589b40dbfa0779eeb756b22703b211e66",
-   "taille": 396695
+   "sha256": "c483a8c23938b694e6ecbbdfd411f971e3dcd04259881b93d8ba23699bc6a53b",
+   "taille": 338595
   },
   "NV_MODULE_Saison.html": {
-   "sha256": "83609ab8009ed9f5f57e1b5a5c954c36d8ad5d4bee330f590f51e67d92cbad4d",
-   "taille": 198792
+   "sha256": "b86782a8d5ce443b5bd09fe18d31692618681fb28cb4094e92bf444bbff223c6",
+   "taille": 163008
   },
   "NV_MODULE_SansFrontieres.html": {
-   "sha256": "767ebe7c0e1d4751e0d442b096a1e471c5eed16961f06e5e6d6997e865375e3f",
-   "taille": 376330
+   "sha256": "1ad744100c6ab8f9cf3b4990e52eb4fb70fd387b7a4443d5843dd4b655dca3aa",
+   "taille": 318755
   },
   "NV_MODULE_Savoir.html": {
-   "sha256": "270877def0f6e7efe133ee27afe7ceceabddb291f87af97c6bf11f62bc89f69e",
-   "taille": 303118
+   "sha256": "caf8c394c0bb67bb84f5607c6e6d12a807d6f563cc0dfeb4de11218a91b9c8b5",
+   "taille": 253463
   },
   "NV_MODULE_Search.html": {
-   "sha256": "3603f5a7d8b79ac2f51f2b8e1c9437d328ff53b4079a0b58ed8dc8e13fa7ee4c",
-   "taille": 1278425
+   "sha256": "db1a9849c4340a7c3a370c539909c9d3a4eb5710aedcbe49c80988c9c81bd7c0",
+   "taille": 1147739
   },
   "NV_MODULE_Souvenirs.html": {
-   "sha256": "6022705cec3e8482deaf366ed84f9285c5736b282374066387ddbb88111941d3",
-   "taille": 348917
+   "sha256": "c49520f52f363a1cf52260b82bdb7c350ca1c8c56d8fcb52c57a8609615dc0e8",
+   "taille": 295594
   },
   "NV_MODULE_StoryUniverse.html": {
-   "sha256": "68b55cdf1e3ae76803a8b574fa4cd866d1a9db9caef597aa6dbae943daf068d8",
-   "taille": 1170195
+   "sha256": "380385c29c17632294db9685b7d39daf1240a44974452c50d13b571c2185732b",
+   "taille": 1013921
   },
   "NV_MODULE_Studio.html": {
-   "sha256": "0f4003f6cc4c487d1c6035b755f0a2b2c6bb2d2cac3255ee39819ae75ad189f6",
-   "taille": 1395561
+   "sha256": "1f50e046649c05065b9c185bed7930464665594337afe9fa0970f8828fad0f9f",
+   "taille": 1264873
   },
   "NV_MODULE_StyleUniverse.html": {
-   "sha256": "d01100a3bbebcf4f9496dee53ef965cd9ed561433c9863df5989310e37350924",
-   "taille": 345668
+   "sha256": "4788f3b3b1936e64837ed87ac441286747670b11f947dcb3c83cb8f144c8cc2a",
+   "taille": 287969
   },
   "NV_MODULE_TalentJour.html": {
-   "sha256": "3678413809a0d75b6b28086ad3dfdff262995340682f293b0948507961a512ea",
-   "taille": 311367
+   "sha256": "e58aab3339f4163a9b373e104b59370b6e095b26e75c5ed78d02f92695f9d9a2",
+   "taille": 252512
   },
   "NV_MODULE_TalentMatch.html": {
-   "sha256": "2c413632338bf6a5d269c18ff9a0a3c211e0b309c58ad695e6998e7b6e0916ae",
-   "taille": 286866
+   "sha256": "43916b95dfa98d0e643c30713f179eb81b8e0c36ec8cd50b3235e3d97d402289",
+   "taille": 244971
   },
   "NV_MODULE_Transformation.html": {
-   "sha256": "67b4749fc73910422df5abbe3a36a2e17357cc376d300fca71bf04cb1d258225",
-   "taille": 329635
+   "sha256": "cd534af4d82e813b91dd5f087a65aed61b5e7ca728c3747a60ce01f9cacd9711",
+   "taille": 271752
   },
   "NV_MODULE_Tresse.html": {
-   "sha256": "f63c2bd8e65fd01ec3d38a0ea64f5d07a804a684a5fb4ada1c70631bcd3d3ed5",
-   "taille": 272076
+   "sha256": "b02fe60d5fd9e94a9b30311e5be0dd263f2d5bf90bdf9981915e39e71cc64a32",
+   "taille": 216919
   },
   "NV_MODULE_ViralStorm.html": {
-   "sha256": "7c5344f701da4ae0afa221e54e959756fa6f2d191094cd9aae541641b292e20b",
-   "taille": 1190311
+   "sha256": "0cedd709938e8dd13ae1b1992922d6260f1a9d64ed2e778aadf683a2b206eb35",
+   "taille": 1041170
   },
   "cadeaux3d/1f0cf.webp": {
    "sha256": "06bc2293f925386fd47d7c71ca561ba9e911274fcf6188fa8617170ba1705253",
@@ -1879,8 +1879,8 @@
    "taille": 600
   },
   "nv-config.js": {
-   "sha256": "4225b2a2be4a57e2849ff68f4e6be19b5265783223340af22b7cc7ff714f9e5d",
-   "taille": 4241
+   "sha256": "cdac92b9a9a34677789e45c1b6996f4be3679c855b1dcec244a9ea5b11db895c",
+   "taille": 4523
   },
   "sw-tamtam.js": {
    "sha256": "44b25a9edbc2e6f45d6df53db4eb04afe02913adf3247a9456c16cc5ddfa6388",
