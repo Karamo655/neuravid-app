@@ -1,6 +1,6 @@
 {
- "version": "2026.11.29-841ee8e6252f",
- "date": "2026-11-29T14:29:36Z",
+ "version": "2026.11.29-2f5536ba89a5",
+ "date": "2026-11-29T15:14:45Z",
  "entree": "index.html",
  "modules": [
   "NV_MODULE_Academie.html",
@@ -91,8 +91,8 @@
    "taille": 1669562
   },
   "NV_MODULE_Baobab_leger.html": {
-   "sha256": "30e935678c0606453e390e019adedf689b2cc229107d6c2484297b2549534d14",
-   "taille": 699231
+   "sha256": "0a20797894be820e6e7b4d05804dd410e11cb49b86fd006ba420fcafd99b47e9",
+   "taille": 699238
   },
   "NV_MODULE_Battle.html": {
    "sha256": "e2b0d192d52cb24c5b432cfda8062672eb97183ee77d132d704b379fe22cf9b3",
@@ -103,8 +103,8 @@
    "taille": 1599151
   },
   "NV_MODULE_ChallengeUniverse.html": {
-   "sha256": "6aa1478e01836d3606b0534b6a1e34eb9b8a3b14252ee95f370fa4124f4558ba",
-   "taille": 1993254
+   "sha256": "1973050140fd76e5bfd8ff9116146cfbd86027dcad284d2eee7b0de6078ab016",
+   "taille": 1993290
   },
   "NV_MODULE_Champions.html": {
    "sha256": "69ca5cff54969496b893eec58f8fff134875faaab67cdd3d9adb3f803dee4bb2",
@@ -147,8 +147,8 @@
    "taille": 1125423
   },
   "NV_MODULE_Etendard_leger.html": {
-   "sha256": "312c590a4b2bb0a9e4d4346162aeb7321ac8521e331d87f31a3b86ceb34cf301",
-   "taille": 346389
+   "sha256": "579aec07a5d9b251a7a396c97dbe8e786021ef5d060b4c3d8cc67dc53de26d5a",
+   "taille": 346398
   },
   "NV_MODULE_Events.html": {
    "sha256": "5dd8e74819092ade1f3cf0b83bc18a62ac89ae3ab8d616d5028dc7715a23b44a",
@@ -211,8 +211,8 @@
    "taille": 808288
   },
   "NV_MODULE_Phare_leger.html": {
-   "sha256": "97abe83f6ab88cc34c01df52aec0081f48e9087480dabfa3bdcd8fa09ef5c5af",
-   "taille": 401295
+   "sha256": "4dee3520a0a9d42985f0e45702aa2b4a73149aa75d3f9acdcca6efbc3ca0565b",
+   "taille": 401301
   },
   "NV_MODULE_Player.html": {
    "sha256": "916b0c67314eff86cf46cf49eea9a1a4e0b18feceb37499aafce52611a4b44cc",
@@ -239,8 +239,8 @@
    "taille": 1508410
   },
   "NV_MODULE_Recolte_leger.html": {
-   "sha256": "3662e0d1b906ffa0d55652815ee2e8ae654de45a4ecc0fdcc66cc3431bf93bc4",
-   "taille": 481537
+   "sha256": "1afff8f13b09b2d906322bfa7dc45361d9df81fc0477d986f89ed3233091c935",
+   "taille": 481545
   },
   "NV_MODULE_Reglages.html": {
    "sha256": "5dcfa68fca8ce60ea303ccaa84fc8943241ab6305e88f9b27719b92e7b869412",
@@ -1817,6 +1817,94 @@
   "flammes3d/protectrice.webp": {
    "sha256": "1269a1b0d7770b3000a456cae2f4a8bc57a85bac21e31302612bba69aa428c14",
    "taille": 17664
+  },
+  "i18n/baobab/ar.js": {
+   "sha256": "2b328609c0a15cc610c8c55a9b09876abe85ed80dce3c53b96a370ac2fd781e1",
+   "taille": 105793
+  },
+  "i18n/baobab/en.js": {
+   "sha256": "72836fdbae441f70d8207cc5df040ec5094ec3097fcbf0fe1b26bc57464326f9",
+   "taille": 90559
+  },
+  "i18n/baobab/es.js": {
+   "sha256": "6cabebe3190283e495da9eb93d96e76738d0ff9104392f397e154e1279e85b8f",
+   "taille": 93422
+  },
+  "i18n/baobab/pt.js": {
+   "sha256": "fab9463592ef6124250e23b2dddf4599847b4089dcd6794926f3db4ae056c8bd",
+   "taille": 94402
+  },
+  "i18n/etendard/ar.js": {
+   "sha256": "78e86cc5841a7fedcdd95056d183477969f597c35059586ea214634c75a9d94b",
+   "taille": 88897
+  },
+  "i18n/etendard/bm.js": {
+   "sha256": "a9b570aafc32f8a7f0268310a766a1f38c81ec65c00e5f0d786b27cac6589ec3",
+   "taille": 75160
+  },
+  "i18n/etendard/en.js": {
+   "sha256": "6539ebfbf19b984322534e46006e33fb5bef4a8fbec7b373a7d6b2920afe25f5",
+   "taille": 75152
+  },
+  "i18n/etendard/es.js": {
+   "sha256": "eb8b29b1f9a4a00f3de3126fafbbfe740f5feada5cfe76f89f6bf0e6922ab535",
+   "taille": 77608
+  },
+  "i18n/etendard/ha.js": {
+   "sha256": "b4a0ac8e4714b47155cfcfc22f981d7396379f268866de296945d48dd995e752",
+   "taille": 74528
+  },
+  "i18n/etendard/ln.js": {
+   "sha256": "901019eed0d57c8fd7318925d05d9661ceaaa50e6b44aaa5b167e0fdeb2439ba",
+   "taille": 75062
+  },
+  "i18n/etendard/pt.js": {
+   "sha256": "3e6a2a7c12be75d596749c9631103ee5c5df011a27e9509c11231b84ff349199",
+   "taille": 77922
+  },
+  "i18n/etendard/sw.js": {
+   "sha256": "400204cae3ff697a0a1660e9a51450e32936d437f33635026e9d28e864ca8dc0",
+   "taille": 74233
+  },
+  "i18n/etendard/wo.js": {
+   "sha256": "8930f4636ba90f44d02d95ce88a4e7797e073e18623420582543332313b42ce4",
+   "taille": 72620
+  },
+  "i18n/etendard/yo.js": {
+   "sha256": "057a867c6cb05f4e808f99a3b1d61e708084107dc118a2677e120b45b9b5edea",
+   "taille": 87986
+  },
+  "i18n/phare/ar.js": {
+   "sha256": "71b28875082a2d77cb8c1b469b7d6f60a75d09668f079e7d433c360a961a8cfd",
+   "taille": 115869
+  },
+  "i18n/phare/en.js": {
+   "sha256": "a4551f220610a872d3c118868c1e3872700b2fb704120dc619925a40d2467bf6",
+   "taille": 93668
+  },
+  "i18n/phare/es.js": {
+   "sha256": "cfa0d6ba4c309f5d9813defeb85c7f207834caa459e48110f0cae3a3e6e27d61",
+   "taille": 98462
+  },
+  "i18n/phare/pt.js": {
+   "sha256": "5eb0520e0c839d50e82a3db0b26d99a829d36e1c25ead9d25df78d40a1a39ab3",
+   "taille": 99074
+  },
+  "i18n/recolte/ar.js": {
+   "sha256": "4677190a8d46d5da0028fc6575b9c1ea22a25464b8b9b50edd6ab1197c437945",
+   "taille": 112981
+  },
+  "i18n/recolte/en.js": {
+   "sha256": "89ab26719881cc864421007e4a9ab44ba5ffc71553cb10fdfa724a38cb575735",
+   "taille": 96706
+  },
+  "i18n/recolte/es.js": {
+   "sha256": "957cf25840c05f5b9adf8336826099866bc9cbf65bb9b2adc2ea6e601f8b6845",
+   "taille": 99241
+  },
+  "i18n/recolte/pt.js": {
+   "sha256": "474505f214f30fb430adbe5b8eda84c6e9703be9c713898d8eda88b7c54c6a0f",
+   "taille": 99869
   },
   "ia/LICENCE_MediaPipe_Apache-2.0.txt": {
    "sha256": "379dc9be621e253a565b178cfefb3b18976a56b6a10a9f7678f297cfed21f31a",
