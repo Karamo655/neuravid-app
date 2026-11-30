@@ -1,6 +1,6 @@
 {
- "version": "2026.11.30-0427b92ceee8",
- "date": "2026-11-30T07:46:42Z",
+ "version": "2026.11.30-3e5ad7fea796",
+ "date": "2026-11-30T08:03:42Z",
  "entree": "index.html",
  "modules": [
   "NV_MODULE_Academie.html",
@@ -176,12 +176,12 @@
    "taille": 1163061
   },
   "NV_MODULE_Live.html": {
-   "sha256": "952439334bb3d5d69d21b9b8f7823de0ee3c55be3ef1f58ad6146562b3a4d1c6",
-   "taille": 2528172
+   "sha256": "57b7fd23338dccd06947340614ecaa29d007ebee84d47d897274cc4932032e4f",
+   "taille": 2528904
   },
   "NV_MODULE_Live_leger.html": {
-   "sha256": "2056c3040de35e86239ac6b89f929b861db0d69fab6a661c03b865b5f05faa63",
-   "taille": 2528190
+   "sha256": "368e2bb1f297c1bd9a7029e414089216202640489b71a1a90a4ae5a2a1496077",
+   "taille": 2528922
   },
   "NV_MODULE_LoveUniverse.html": {
    "sha256": "058c05e689a3f7972ccb3a111841d9250768b9ba0b5627fe26691b832165c60b",
