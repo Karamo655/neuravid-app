@@ -169,7 +169,7 @@ function majEnArrierePlan(f){ if(MAJ_EN_COURS || !bonReseau()) return; MAJ_EN_CO
   new Promise(function(ok){ setTimeout(ok, 6000); }).then(function(){ return Promise.all([NV_ACCUEIL_CACHE, NV_PAGES_CACHE].map(function(nom){ return caches.open(nom).then(function(c){ return c.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return c.match(k).then(function(rep){
     var fi = nomFichier(new URL(k.url)); if(fi && f[fi] && rep && rep.headers.get('X-NV-Sha') !== f[fi]) travaux.push({nom:nom, cle:k, url:k.url}); }); })); }); }); })); })
   .then(function(){ return travaux.slice(0, 12).reduce(function(p, t){ return p.then(function(){ return fetch(t.url, {cache:'no-cache', credentials:'same-origin'})
-      .then(function(rep){ if(rep.ok && rep.type === 'basic' && !rep.redirected) return garder(t.nom, t.cle, rep); }).catch(function(){}); }); }, Promise.resolve()); })
+      .then(function(rep){ if(rep.ok && rep.type === 'basic' && !rep.redirected){ var copie = rep.clone(); return garder(t.nom, t.cle, rep).then(function(){ return copie.text(); }).then(languesSuivre); } }).catch(function(){}); }); }, Promise.resolve()); })
   .catch(function(){}).then(function(){ MAJ_EN_COURS = false; }); }
 self.addEventListener('fetch', function(e){ var r = e.request, u; try{ u = new URL(r.url); }catch(x){ return; }
   if(r.method !== 'GET' || u.origin !== self.location.origin || !/\/cadeaux3d\/[0-9a-f_-]+\.webp$/i.test(u.pathname)) return;
@@ -188,3 +188,20 @@ function garderCadeaux(){ if(CADEAUX_FAIT || !bonReseau()) return; CADEAUX_FAIT 
       return c.match(url).then(function(m){ if(m && m.headers.get('X-NV-Sha') === f[k]) return;
         return fetch(url, {credentials:'same-origin'}).then(function(rep){ if(rep.ok && rep.type === 'basic' && !rep.redirected) return garder(NV_IMAGES_CACHE, url, rep); }).catch(function(){}); }); }); }, Promise.resolve()); }); })
   .catch(function(){}).then(function(){ /* réessayé à la prochaine vie du service si le réseau a manqué */ }); }
+
+/* ── Une seule langue par page (30 novembre 2026, audit de lecture, étape 7) ──
+   Les dictionnaires des 10 autres langues sont de petits fichiers à côté des pages : langues/<Page>/<xx>.<empreinte>.js.
+   Le nom change quand le contenu change : une copie gardée est donc toujours juste. Même règle que les pages (copie vérifiée).
+   Quand une page est remise à jour en arrière-plan, les nouveaux fichiers des langues déjà utilisées sur ce téléphone suivent. */
+var NV_LANGUES_CACHE = 'nv-langues-1', RE_LANGUE = /\/langues\/[A-Za-z_]+\/[a-z]{2}\.[0-9a-f]{10}\.js$/;
+self.addEventListener('fetch', function(e){ var r = e.request, u; try{ u = new URL(r.url); }catch(x){ return; }
+  if(r.method !== 'GET' || u.origin !== self.location.origin || !RE_LANGUE.test(u.pathname)) return;
+  e.respondWith(copieVerifiee(r, NV_LANGUES_CACHE, u.origin + u.pathname, nomFichier(u))); });
+function languesSuivre(texte){ var m = /\/\*NVL\*\/(\{.*?\})\/\*NVL\*\//.exec(texte || ''), man; if(!m) return; try{ man = JSON.parse(m[1]); }catch(e){ return; }
+  if(!man || !man.l || typeof man.b !== 'string') return;
+  return caches.open(NV_LANGUES_CACHE).then(function(c){ return c.keys().then(function(ks){
+    var base = new URL(man.b, self.registration.scope).href, faits = [];
+    Object.keys(man.l).forEach(function(l){ var neuf = base + man.l[l].f;
+      var deja = ks.some(function(k){ return k.url.indexOf(base + l + '.') === 0; }), present = ks.some(function(k){ return k.url === neuf; });
+      if(deja && !present) faits.push(fetch(neuf, {credentials:'same-origin'}).then(function(rep){ if(rep.ok && rep.type === 'basic' && !rep.redirected) return garder(NV_LANGUES_CACHE, neuf, rep); }).catch(function(){})); });
+    return Promise.all(faits); }); }).catch(function(){}); }
