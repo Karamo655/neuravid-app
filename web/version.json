@@ -1,6 +1,6 @@
 {
- "version": "2026.12.02-8ecb787151f3",
- "date": "2026-12-02T06:43:55Z",
+ "version": "2026.12.02-9cad35283869",
+ "date": "2026-12-02T07:13:08Z",
  "entree": "index.html",
  "modules": [
   "NV_MODULE_Academie.html",
@@ -196,8 +196,8 @@
    "taille": 673355
   },
   "NV_MODULE_Notifications.html": {
-   "sha256": "aea086423b8489a21100f3eb25a0488a89f80ac95ddcd49e5c4d0ab4123d8173",
-   "taille": 411888
+   "sha256": "878612f3e353b5c0f51cc1e103e71dc887c1ce67caaedfc1a4eee986d39379c6",
+   "taille": 413887
   },
   "NV_MODULE_Orbite.html": {
    "sha256": "965c4da09b60a1c9ce0cb0bd5814870a20a787a078c8dfa3e662298a7befe10a",
