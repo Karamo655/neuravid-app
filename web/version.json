@@ -1,6 +1,6 @@
 {
- "version": "2026.12.03-20bfb40281f7",
- "date": "2026-12-03T08:20:58Z",
+ "version": "2026.12.03-8a6a4071e55f",
+ "date": "2026-12-03T11:05:23Z",
  "entree": "index.html",
  "modules": [
   "NV_MODULE_Academie.html",
@@ -1270,6 +1270,10 @@
   "cadeaux3d/index.json": {
    "sha256": "980ba646495513fd2379f9ea32eeda70a609a5eea51743f1a5d23f86cd1c8898",
    "taille": 5357
+  },
+  "child-safety.html": {
+   "sha256": "7f7bf83076f6780883486ea7a72ec948d81f8ce5b28db61d156c3ddd8879a9a8",
+   "taille": 31394
   },
   "demo.html": {
    "sha256": "a3fdd43ee8a838303016dba74789629cef0c637ce69bc8d63431e29906c57685",
