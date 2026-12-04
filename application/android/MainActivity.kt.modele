@@ -1,0 +1,19 @@
+// NEURAVID — l'activité de l'application (écrite par la construction, application-officielle.yml) :
+// la même que celle de Flutter, plus le lecteur natif d'Iris (IRIS ULTRA, étape 5), éteint tant que la page ne le demande pas.
+package __PAQUET__
+
+import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import com.neuravid.iris.IrisPlugin
+
+class MainActivity : FlutterActivity() {
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        IrisPlugin.attacher(this, flutterEngine)
+    }
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        IrisPlugin.detacher()
+        super.cleanUpFlutterEngine(flutterEngine)
+    }
+}

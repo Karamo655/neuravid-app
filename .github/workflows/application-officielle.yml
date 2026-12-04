@@ -188,6 +188,29 @@ jobs:
               '  <background android:drawable="@drawable/nv_icone_fond"/>\n  <foreground android:drawable="@drawable/nv_icone_avant"/>\n'
               '  <monochrome android:drawable="@drawable/nv_icone_mono"/>\n</adaptive-icon>\n')
           EOF
+      - name: Lecteur natif d'Iris (IRIS ULTRA, étape 5 — Media3, éteint tant que la page ne le demande pas)
+        run: |
+          python3 - <<'EOF2'
+          import glob, os, re
+          ID = os.environ['ID']
+          act = glob.glob('projet/android/app/src/main/kotlin/**/MainActivity.kt', recursive=True)
+          assert len(act) == 1, act
+          modele = open('application/android/MainActivity.kt.modele', encoding='utf8').read().replace('__PAQUET__', ID)
+          open(act[0], 'w', encoding='utf8').write(modele)
+          d = 'projet/android/app/src/main/kotlin/com/neuravid/iris'
+          os.makedirs(d, exist_ok=True)
+          for f in glob.glob('application/android/iris/*.kt'):
+              open(os.path.join(d, os.path.basename(f)), 'w', encoding='utf8').write(open(f, encoding='utf8').read())
+          kts = os.path.exists('projet/android/app/build.gradle.kts')
+          g = 'projet/android/app/build.gradle' + ('.kts' if kts else ''); s = open(g, encoding='utf8').read()
+          v = '1.5.1'
+          libs = ['media3-exoplayer', 'media3-exoplayer-hls', 'media3-datasource', 'media3-database', 'media3-common']
+          if kts: dep = ''.join('    implementation("androidx.media3:%s:%s")\n' % (l, v) for l in libs) + '    implementation("androidx.annotation:annotation:1.9.1")\n'
+          else: dep = ''.join("    implementation 'androidx.media3:%s:%s'\n" % (l, v) for l in libs) + "    implementation 'androidx.annotation:annotation:1.9.1'\n"
+          s = s.rstrip() + '\n\ndependencies {\n' + dep + '}\n'
+          open(g, 'w', encoding='utf8').write(s)
+          print('lecteur natif ajouté :', act[0], len(glob.glob(d + '/*.kt')), 'fichiers Kotlin')
+          EOF2
       - name: Signature
         id: signature
         run: |

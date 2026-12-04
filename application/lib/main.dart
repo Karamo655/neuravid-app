@@ -27,6 +27,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'alertes.dart';
+import 'iris_natif.dart';
 import 'magasin.dart';
 import 'pont.dart';
 import 'rideau.dart';
@@ -96,7 +97,17 @@ class _EcranNeuravidState extends State<EcranNeuravid> {
       if (c != null) c.loadUrl(urlRequest: URLRequest(url: WebUri(kSite + chemin)));
     });
     Magasin.instance.demarrer(); // achats intégrés de l'App Store (iPhone) : les achats payés arrivent même après un redémarrage
+    IrisNatif.instance.demarrer(); // IRIS ULTRA (étape 5) : le lecteur natif d'Iris, seulement quand la page le demande (Android)
+    _cycle = AppLifecycleListener(onHide: IrisNatif.instance.arrierePlan);
     Future.delayed(const Duration(seconds: 12), _leverRideau); // jamais bloqué : au plus 12 s
+  }
+
+  AppLifecycleListener? _cycle;
+
+  @override
+  void dispose() {
+    _cycle?.dispose();
+    super.dispose();
   }
 
   void _leverRideau() {
@@ -344,7 +355,10 @@ window.NV_ACHATS_INTEGRES = ${Platform.isIOS ? 'true' : 'false'};
         backgroundColor: const Color(0xFF0B0720),
         body: Stack(fit: StackFit.expand, children: [
           SafeArea(
-          child: InAppWebView(
+          // IRIS ULTRA (étape 5) : la vidéo native est peinte SOUS la page, qui est transparente à cet endroit
+          child: Stack(fit: StackFit.expand, children: [
+          const IrisNatifVue(),
+          InAppWebView(
             initialUrlRequest: URLRequest(url: WebUri(kSite + kDepart)),
             initialUserScripts: UnmodifiableListView<UserScript>(_scripts(kSite)),
             initialSettings: InAppWebViewSettings(
@@ -367,6 +381,8 @@ window.NV_ACHATS_INTEGRES = ${Platform.isIOS ? 'true' : 'false'};
               _controleur = c;
               Magasin.instance.controleur = c;
               Alertes.instance.controleur = c;
+              IrisNatif.instance.controleur = c;
+              if (Platform.isAndroid) c.addJavaScriptHandler(handlerName: 'nvIrisNatif', callback: IrisNatif.instance.gerer);
               c.addJavaScriptHandler(handlerName: 'nvJetonAppareil', callback: Alertes.instance.jeton);
               c.addJavaScriptHandler(handlerName: 'nvMagasin', callback: Magasin.instance.gerer);
               c.addJavaScriptHandler(handlerName: 'nvEvent', callback: _evenement);
@@ -423,7 +439,9 @@ window.NV_ACHATS_INTEGRES = ${Platform.isIOS ? 'true' : 'false'};
             },
             onPageCommitVisible: (c, u) => _pagePeinte(u),
             onLoadStop: (c, u) async => _pagePeinte(u),
+            onLoadStart: (c, u) async => IrisNatif.instance.nouvellePage(),
           ),
+          ]),
           ),
           IgnorePointer(
             ignoring: !_rideau,
