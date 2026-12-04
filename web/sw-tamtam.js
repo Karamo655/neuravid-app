@@ -230,3 +230,118 @@ function languesSuivre(texte){ var m = /\/\*NVL\*\/(\{.*?\})\/\*NVL\*\//.exec(te
       var deja = ks.some(function(k){ return k.url.indexOf(base + l + '.') === 0; }), present = ks.some(function(k){ return k.url === neuf; });
       if(deja && !present) faits.push(fetch(neuf, {credentials:'same-origin'}).then(function(rep){ if(rep.ok && rep.type === 'basic' && !rep.redirected) return garder(NV_LANGUES_CACHE, neuf, rep); }).catch(function(){})); });
     return Promise.all(faits); }); }).catch(function(){}); }
+
+/* ── Les vidéos (4 déc. 2026) : la lecture immédiate, partout dans le monde ──
+   Comme les grandes plateformes : le téléphone garde le DÉBUT de chaque vidéo (quelques secondes, 1,5 Mo au plus) ;
+   – le début des vidéos SUIVANTES est préparé pendant qu'on regarde (Iris le demande, jamais en économie de données) ;
+   – le début de chaque vidéo regardée reste gardé : y revenir est immédiat.
+   La suite de la vidéo vient toujours du réseau, morceau par morceau. 60 vidéos au plus ; une adresse signée (vidéo non
+   publique) n'est jamais gardée plus de 50 minutes. Seulement les fichiers vidéo de NEURAVID (/v1/medias/), seulement
+   si le serveur donne la taille totale (Content-Range) ; sinon, rien ne change : le réseau comme avant. */
+var NV_VIDEOS_CACHE = 'nv-videos-1', VID_MAX = 60, VID_OCTETS = 1048576, VID_OCTETS_MAX = 1572864, VID_SIGNEE_MS = 3000000, VID_PREP = {};
+function vidCle(u){ return u.origin + u.pathname; }
+function vidSignee(u){ return /\/v1\/medias\/s\//.test(u.pathname); }
+function vidAdresse(url){ try{ var u = new URL(url); return /^https?:$/.test(u.protocol) && /\/v1\/medias\//.test(u.pathname) ? u : null; }catch(e){ return null; } }
+function vidTotal(rep){
+  var cr = rep.headers.get('Content-Range'); var m = cr && /\/(\d+)\s*$/.exec(cr); if(m) return +m[1];
+  if(rep.status === 200){ var l = +rep.headers.get('Content-Length'); return l > 0 ? l : 0; }
+  return 0;
+}
+/* l'entrée gardée : {octets du début, taille totale, type} ; null si absente ou trop vieille (adresse signée) */
+function vidLire(u){
+  return caches.open(NV_VIDEOS_CACHE).then(function(c){ return c.match(vidCle(u)).then(function(m){
+    if(!m) return null;
+    var at = +m.headers.get('X-NV-At') || 0, total = +m.headers.get('X-NV-Total') || 0;
+    if(!total || (vidSignee(u) && Date.now() - at > VID_SIGNEE_MS)){ c.delete(vidCle(u)); return null; }
+    return m.arrayBuffer().then(function(b){ return {octets:b, total:total, type:m.headers.get('Content-Type') || 'video/mp4', at:at}; });
+  }); }).catch(function(){ return null; });
+}
+var VID_ECRIT = Promise.resolve();
+function vidGarder(u, octets, total, type){
+  if(!total || !octets || !octets.byteLength) return Promise.resolve();
+  VID_ECRIT = VID_ECRIT.then(function(){ return caches.open(NV_VIDEOS_CACHE).then(function(c){
+    return c.match(vidCle(u)).then(function(m){
+      if(m && (+m.headers.get('Content-Length') || 0) >= octets.byteLength && (+m.headers.get('X-NV-Total') || 0) === total) return;   /* déjà autant */
+      return c.put(vidCle(u), new Response(octets, {headers:{'Content-Type':type || 'video/mp4', 'Content-Length':String(octets.byteLength), 'X-NV-Total':String(total), 'X-NV-At':String(Date.now())}}))
+        .then(function(){ return vidRanger(c); });
+    });
+  }); }).catch(function(){});
+  return VID_ECRIT;
+}
+/* au-delà de 60 vidéos : les plus anciennes partent */
+function vidRanger(c){
+  return c.keys().then(function(k){ if(k.length <= VID_MAX) return;
+    return Promise.all(k.map(function(r){ return c.match(r).then(function(m){ return {r:r, at:m ? +m.headers.get('X-NV-At') || 0 : 0}; }); }))
+      .then(function(l){ l.sort(function(a, b){ return a.at - b.at; }); return Promise.all(l.slice(0, l.length - VID_MAX).map(function(x){ return c.delete(x.r); })); });
+  });
+}
+/* lire au plus n octets d'un flux, puis le laisser */
+function vidDebut(corps, n){
+  var r = corps.getReader(), parts = [], lu = 0;
+  function suite(){ return r.read().then(function(x){
+    if(x.done) return fin();
+    parts.push(x.value); lu += x.value.byteLength;
+    if(lu >= n){ try{ r.cancel(); }catch(e){} return fin(); }
+    return suite(); }); }
+  function fin(){ var o = new Uint8Array(Math.min(lu, n)), p = 0; for(var i = 0; i < parts.length && p < o.length; i++){ var b = parts[i].subarray(0, o.length - p); o.set(b, p); p += b.byteLength; } return o.buffer; }
+  return suite().catch(function(){ return fin(); });
+}
+/* préparer le début d'une vidéo (demandé par la page) ; une seule préparation à la fois par adresse */
+function vidPreparer(url, n){
+  var u = vidAdresse(url); if(!u || VID_LISIBLE[u.origin] === false) return Promise.resolve(false);
+  n = Math.max(262144, Math.min(VID_OCTETS_MAX, +n || VID_OCTETS));
+  var cle = vidCle(u); if(VID_PREP[cle]) return VID_PREP[cle];
+  VID_PREP[cle] = vidLire(u).then(function(e){
+    if(e && e.octets.byteLength >= Math.min(n, e.total)) return true;
+    return fetch(u.href, {mode:'cors', credentials:'omit', headers:{Range:'bytes=0-' + (n - 1)}}).then(function(rep){
+      if(!(rep.status === 206 || rep.status === 200)) return false;
+      var total = vidTotal(rep); if(!total || (rep.status === 206 && !rep.headers.get('Content-Range'))){ VID_LISIBLE[u.origin] = false; try{ rep.body.cancel(); }catch(x){} return false; }
+      VID_LISIBLE[u.origin] = true;
+      return vidDebut(rep.body, n).then(function(o){ return vidGarder(u, o, total, rep.headers.get('Content-Type')).then(function(){ return true; }); });
+    });
+  }).catch(function(){ return false; }).then(function(ok){ delete VID_PREP[cle]; return ok; });
+  return VID_PREP[cle];
+}
+self.addEventListener('message', function(e){ var m = e.data || {}; if(m.type !== 'nv_videos_preparer' || !Array.isArray(m.videos)) return;
+  var port = e.ports && e.ports[0], l = m.videos.slice(0, 4);
+  /* l'une après l'autre : la vidéo à l'écran garde le réseau */
+  var p = Promise.resolve(), faites = [];
+  l.forEach(function(x){ p = p.then(function(){ return vidPreparer(x && x.url, x && x.octets).then(function(ok){ if(ok) faites.push(x.url); }); }); });
+  e.waitUntil(p.then(function(){ if(port) try{ port.postMessage({type:'nv_videos_prets', urls:faites}); }catch(x){} }));
+});
+function vidReponse(e, a, b, type){
+  var fin = Math.min(b, e.octets.byteLength - 1);
+  return new Response(e.octets.slice(a, fin + 1), {status:206, statusText:'Partial Content', headers:{
+    'Content-Type':type || e.type, 'Content-Range':'bytes ' + a + '-' + fin + '/' + e.total, 'Content-Length':String(fin - a + 1),
+    'Accept-Ranges':'bytes', 'Access-Control-Allow-Origin':'*', 'Cache-Control':'no-store'}});
+}
+/* le navigateur refuse de mélanger, pour une même vidéo, des réponses « faites ici » et des réponses opaques :
+   si le serveur donne la taille (Content-Range lisible), toutes les réponses de cette vidéo sont faites ici ;
+   sinon (ancien serveur), on n'y touche plus du tout : le réseau comme avant. Appris une fois par serveur. */
+var VID_LISIBLE = {};
+function vidRefaire(rep, total){
+  var h = {'Content-Type':rep.headers.get('Content-Type') || 'video/mp4', 'Accept-Ranges':'bytes', 'Access-Control-Allow-Origin':'*', 'Cache-Control':'no-store'};
+  var cr = rep.headers.get('Content-Range'), l = rep.headers.get('Content-Length');
+  if(cr) h['Content-Range'] = cr; if(l) h['Content-Length'] = l;
+  return new Response(rep.body, {status:rep.status, statusText:rep.statusText, headers:h});
+}
+self.addEventListener('fetch', function(ev){ var r = ev.request;
+  if(r.method !== 'GET' || r.destination !== 'video') return;
+  var u = vidAdresse(r.url); if(!u || VID_LISIBLE[u.origin] === false) return;
+  var m = /^bytes=(\d+)-(\d*)$/.exec((r.headers.get('Range') || '').trim()); if(!m) return;
+  var a = +m[1], b = m[2] === '' ? Infinity : +m[2];
+  ev.respondWith(vidLire(u).then(function(e){
+    /* le début est gardé : servi tout de suite (le navigateur demande la suite au réseau ensuite) */
+    if(e && a < e.octets.byteLength) return vidReponse(e, a, b);
+    return fetch(u.href, {mode:'cors', credentials:'omit', headers:{Range:r.headers.get('Range')}}).then(function(rep){
+      var total = vidTotal(rep);
+      if(!(rep.status === 206 || rep.status === 200) || !rep.body) return rep.status >= 400 ? rep : fetch(r);
+      if(!total || (rep.status === 206 && !rep.headers.get('Content-Range'))){ VID_LISIBLE[u.origin] = false; try{ rep.body.cancel(); }catch(x){} return fetch(r); }
+      VID_LISIBLE[u.origin] = true;
+      /* le début n'était pas gardé : on garde le début de ce qui arrive (y revenir sera immédiat) */
+      if(a === 0){ var copie = rep.clone(); ev.waitUntil(vidDebut(copie.body, VID_OCTETS).then(function(o){ return vidGarder(u, o, total, rep.headers.get('Content-Type')); })); }
+      return vidRefaire(rep, total);
+    }, function(){ return fetch(r); });
+  }).catch(function(){ return fetch(r); }));
+});
+self.addEventListener('activate', function(e){ e.waitUntil(caches.keys().then(function(l){ return Promise.all(l.filter(function(k){ return k.indexOf('nv-videos-') === 0 && k !== NV_VIDEOS_CACHE; }).map(function(k){ return caches.delete(k); })); })); });
