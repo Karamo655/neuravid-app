@@ -1,0 +1,5 @@
+{
+ "_": "IRIS ULTRA, étape 5 : l'interrupteur du lecteur natif d'Iris (application Android). pourcent = part des téléphones (0 à 100), arret = tout couper tout de suite. Ce fichier du site est gardé à chaque publication : on le change seul (1 -> 5 -> 25 -> 100).",
+ "android": {"pourcent": 0, "arret": false},
+ "ios": {"pourcent": 0, "arret": true}
+}
