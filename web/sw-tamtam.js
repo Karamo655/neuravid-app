@@ -134,15 +134,17 @@ self.addEventListener('fetch', function(e){ var r = e.request, u; try{ u = new U
    La carte (quelques Ko) est relue au plus toutes les minutes ; plus vieille que 5 minutes, on la redemande d'abord (1,5 s au plus).
    Sur un bon réseau (4G ou Wi-Fi, jamais en économie de données), les pages déjà gardées qui ont changé sont remises à jour en arrière-plan,
    12 au plus : la prochaine ouverture est aussi immédiate. Les images 3D des cadeaux (cadeaux3d/) suivent la même règle. */
-var NV_CARTE_CACHE = 'nv-carte-1', NV_IMAGES_CACHE = 'nv-images-1', CARTE = {f:null, lu:0, prom:null}, CARTE_FRAICHE = 5 * 60000, CARTE_RELIRE = 60000, MAJ_EN_COURS = false;
+var NV_CARTE_CACHE = 'nv-carte-1', NV_IMAGES_CACHE = 'nv-images-1', CARTE = {f:null, lu:0, prom:null, s:null, ls:0, promS:null}, CARTE_FRAICHE = 5 * 60000, CARTE_RELIRE = 60000, MAJ_EN_COURS = false;
 function nomFichier(u){ var s = new URL(self.registration.scope).pathname, p = u.pathname; if(p.indexOf(s) !== 0) return null; try{ return decodeURIComponent(p.slice(s.length)) || 'index.html'; }catch(e){ return null; } }
 function shaDe(buf){ return crypto.subtle.digest('SHA-256', buf).then(function(h){ return Array.prototype.map.call(new Uint8Array(h), function(b){ return (b < 16 ? '0' : '') + b.toString(16); }).join(''); }); }
 function garder(nom, cle, rep){ var h = new Headers(rep.headers), st = rep.status, tx = rep.statusText;
   return rep.clone().arrayBuffer().then(function(buf){ return shaDe(buf).then(function(sha){ h.set('X-NV-Sha', sha); h.delete('Content-Encoding'); h.delete('Content-Length');
     return caches.open(nom).then(function(c){ return c.put(cle, new Response(buf, {status:st, statusText:tx, headers:h})); }); }); }).catch(function(){}); }
-function carteGardee(){ if(CARTE.f) return Promise.resolve(CARTE);
-  return caches.open(NV_CARTE_CACHE).then(function(c){ return c.match('carte'); }).then(function(r){ return r ? r.json() : null; })
-    .then(function(j){ if(j && j.f && !CARTE.f){ CARTE.f = j.f; CARTE.lu = +j.lu || 0; } return CARTE; }).catch(function(){ return CARTE; }); }
+function carteGardee(){ if(CARTE.f || CARTE.s) return Promise.resolve(CARTE);
+  return caches.open(NV_CARTE_CACHE).then(function(c){ return Promise.all([c.match('carte'), c.match('maj')]); })
+    .then(function(r){ return Promise.all([r[0] ? r[0].json() : null, r[1] ? r[1].json() : null]); })
+    .then(function(j){ if(j[0] && j[0].f && !CARTE.f){ CARTE.f = j[0].f; CARTE.lu = +j[0].lu || 0; }
+      if(j[1] && j[1].s && !CARTE.s){ CARTE.s = j[1].s; CARTE.ls = +j[1].ls || 0; } return CARTE; }).catch(function(){ return CARTE; }); }
 function lireCarte(){ if(CARTE.prom) return CARTE.prom;
   CARTE.prom = fetch(new URL('version.json', self.registration.scope).href, {cache:'no-cache', credentials:'same-origin'})
     .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
@@ -150,24 +152,47 @@ function lireCarte(){ if(CARTE.prom) return CARTE.prom;
       if(!Object.keys(f).length) return CARTE;
       CARTE.f = f; CARTE.lu = Date.now();
       caches.open(NV_CARTE_CACHE).then(function(c){ return c.put('carte', new Response(JSON.stringify({f:f, lu:CARTE.lu}), {headers:{'Content-Type':'application/json'}})); }).catch(function(){});
-      majEnArrierePlan(f); return CARTE; })
+      majEnArrierePlan(); return CARTE; })
     .catch(function(){ return CARTE; }).then(function(x){ CARTE.prom = null; return x; });
   return CARTE.prom; }
+/* 4 déc. 2026 (audit de lecture) : pour les PAGES, la petite carte maj.json (≈ 3 Ko, au lieu des ≈ 50 Ko de version.json) suffit :
+   elle donne les 16 premiers signes de l'empreinte de chaque page. Sans « s » (ancien site), on lit version.json comme avant. */
+function lireMaj(){ if(CARTE.promS) return CARTE.promS;
+  CARTE.promS = fetch(new URL('maj.json', self.registration.scope).href + '?t=' + Date.now(), {cache:'no-store', credentials:'same-origin'})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function(j){ var s = j && j.s && typeof j.s === 'object' ? j.s : null; if(!s || !Object.keys(s).length) return lireCarte();
+      CARTE.s = s; CARTE.ls = Date.now();
+      caches.open(NV_CARTE_CACHE).then(function(c){ return c.put('maj', new Response(JSON.stringify({s:s, ls:CARTE.ls}), {headers:{'Content-Type':'application/json'}})); }).catch(function(){});
+      majEnArrierePlan(); return CARTE; })
+    .catch(function(){ return lireCarte(); }).then(function(x){ CARTE.promS = null; return x; });
+  return CARTE.promS; }
+function estPage(fichier){ return !!fichier && /\.html$/.test(fichier); }
+/* la copie est-elle la version annoncée ? null = la carte ne dit rien de ce fichier */
+function annonce(fichier, sha){ if(!fichier || !sha) return null;
+  if(estPage(fichier) && CARTE.s && typeof CARTE.s[fichier] === 'string') return sha.slice(0, CARTE.s[fichier].length) === CARTE.s[fichier];
+  if(CARTE.f && typeof CARTE.f[fichier] === 'string') return CARTE.f[fichier] === sha;
+  return null; }
 function auPlus(p, ms){ return Promise.race([p, new Promise(function(ok){ setTimeout(ok, ms); })]); }
+/* 4 déc. 2026 : la copie juste d'après la DERNIÈRE carte connue s'ouvre TOUT DE SUITE, même si la carte a plus de 5 minutes ;
+   la carte est relue en arrière-plan (au plus une fois par minute). Si le site a changé entre-temps, la nouvelle version est gardée
+   en arrière-plan pour la prochaine ouverture, et la page ouverte le sait par sa mise à jour automatique (nv_maj).
+   On n'attend (1,5 s au plus) que si la copie n'est pas celle de la carte et que la carte est vieille. Les langues portent leur
+   empreinte dans leur nom : une copie gardée est toujours juste. */
 function copieVerifiee(req, nom, cle, fichier){
   return Promise.all([caches.open(nom).then(function(c){ return c.match(cle); }).catch(function(){ return null; }), carteGardee()]).then(function(r){
-    var garde = r[0], sha = garde && garde.headers.get('X-NV-Sha');
-    function juste(){ return !!(sha && fichier && CARTE.f && CARTE.f[fichier] === sha); }
-    if(!sha){ lireCarte(); return reseauPuisCopie(req, nom, cle); }
-    var age = Date.now() - CARTE.lu;
-    if(juste() && age < CARTE_FRAICHE){ if(age > CARTE_RELIRE) lireCarte(); return garde; }
-    return auPlus(lireCarte(), 1500).then(function(){ return juste() ? garde : reseauPuisCopie(req, nom, cle, true); });
+    var garde = r[0], sha = garde && garde.headers.get('X-NV-Sha'), page = estPage(fichier);
+    var relire = page ? lireMaj : lireCarte, lu = page && CARTE.s ? CARTE.ls : CARTE.lu;
+    if(garde && sha && nom === NV_LANGUES_CACHE){ return garde; }
+    if(!sha){ relire(); return reseauPuisCopie(req, nom, cle); }
+    if(annonce(fichier, sha) === true){ if(Date.now() - lu > CARTE_RELIRE) relire(); return garde; }
+    if(Date.now() - lu < CARTE_FRAICHE && annonce(fichier, sha) === false) return reseauPuisCopie(req, nom, cle, true);
+    return auPlus(relire(), 1500).then(function(){ return annonce(fichier, sha) === true ? garde : reseauPuisCopie(req, nom, cle, true); });
   }).catch(function(){ return reseauPuisCopie(req, nom, cle); }); }
 function bonReseau(){ var c = self.navigator && self.navigator.connection; if(!c) return true; if(c.saveData) return false; return !c.effectiveType || c.effectiveType === '4g'; }
-function majEnArrierePlan(f){ if(MAJ_EN_COURS || !bonReseau()) return; MAJ_EN_COURS = true; var travaux = [];
+function majEnArrierePlan(){ if(MAJ_EN_COURS || !bonReseau()) return; MAJ_EN_COURS = true; var travaux = [];
   /* quelques secondes d'abord : la page qu'on ouvre garde tout le réseau pour elle */
   new Promise(function(ok){ setTimeout(ok, 6000); }).then(function(){ return Promise.all([NV_ACCUEIL_CACHE, NV_PAGES_CACHE].map(function(nom){ return caches.open(nom).then(function(c){ return c.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return c.match(k).then(function(rep){
-    var fi = nomFichier(new URL(k.url)); if(fi && f[fi] && rep && rep.headers.get('X-NV-Sha') !== f[fi]) travaux.push({nom:nom, cle:k, url:k.url}); }); })); }); }); })); })
+    var fi = nomFichier(new URL(k.url)); if(fi && rep && annonce(fi, rep.headers.get('X-NV-Sha')) === false) travaux.push({nom:nom, cle:k, url:k.url}); }); })); }); }); })); })
   .then(function(){ return travaux.slice(0, 12).reduce(function(p, t){ return p.then(function(){ return fetch(t.url, {cache:'no-cache', credentials:'same-origin'})
       .then(function(rep){ if(rep.ok && rep.type === 'basic' && !rep.redirected){ var copie = rep.clone(); return garder(t.nom, t.cle, rep).then(function(){ return copie.text(); }).then(languesSuivre); } }).catch(function(){}); }); }, Promise.resolve()); })
   .catch(function(){}).then(function(){ MAJ_EN_COURS = false; }); }
@@ -175,8 +200,8 @@ self.addEventListener('fetch', function(e){ var r = e.request, u; try{ u = new U
   if(r.method !== 'GET' || u.origin !== self.location.origin || !/\/cadeaux3d\/[0-9a-f_-]+\.webp$/i.test(u.pathname)) return;
   e.respondWith(copieVerifiee(r, NV_IMAGES_CACHE, u.origin + u.pathname, nomFichier(u))); });
 /* une page (ou un essai) peut demander de relire la carte tout de suite : {type:'nv_carte_relire'} */
-self.addEventListener('message', function(e){ var m = e.data || {}; if(m.type === 'nv_carte_relire'){ CARTE.lu = 0; var port = e.ports && e.ports[0];
-  e.waitUntil(lireCarte().then(function(){ if(port) try{ port.postMessage({type:'nv_carte_relue'}); }catch(x){} })); } });   /* 29 nov. 2026 : réponse pour la mise à jour automatique */
+self.addEventListener('message', function(e){ var m = e.data || {}; if(m.type === 'nv_carte_relire'){ CARTE.lu = 0; CARTE.ls = 0; var port = e.ports && e.ports[0];
+  e.waitUntil(lireMaj().then(function(){ if(port) try{ port.postMessage({type:'nv_carte_relue'}); }catch(x){} })); } });   /* 29 nov. 2026 : réponse pour la mise à jour automatique */
 /* les images 3D des cadeaux, gardées toutes une fois par le téléphone (14 nov. 2026) : seulement sur un bon réseau, 12 s après l'ouverture,
    une à la fois, seulement celles qui manquent ou qui ont changé (empreinte de version.json) */
 var CADEAUX_FAIT = false;
