@@ -126,7 +126,7 @@ class IrisPlugin private constructor(private val activity: Activity, engine: Flu
                     val debut = ((call.argument<Number>("debut")?.toDouble() ?: 0.0) * 1000).toLong()
                     if (selection!!.select(id, url, debut)) { premiere = false; pret = false }
                     else m.player.playWhenReady = true
-                    tic()
+                    relancerTic()
                     result.success(mapOf("texture" to surface().id(), "lite" to lite))
                 }
                 "source" -> {
@@ -197,6 +197,8 @@ class IrisPlugin private constructor(private val activity: Activity, engine: Flu
         try { canal.invokeMethod("e", m) } catch (_: Throwable) {}
     }
 
+    private fun relancerTic() { h.removeCallbacks(tic); h.post(tic) }
+
     private val tic: Runnable = object : Runnable {
         override fun run() {
             h.removeCallbacks(this)
@@ -221,12 +223,12 @@ class IrisPlugin private constructor(private val activity: Activity, engine: Flu
             Player.STATE_ENDED -> evenement("fin")
             else -> {}
         }
-        tic()
+        relancerTic()
     }
 
     override fun onIsPlayingChanged(isPlaying: Boolean) {
         evenement(if (isPlaying) "joue" else "pause")
-        if (isPlaying) tic()
+        if (isPlaying) relancerTic()
     }
 
     override fun onRenderedFirstFrame() {
