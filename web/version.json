@@ -1,6 +1,6 @@
 {
- "version": "2026.12.05-8cde1fd918a2",
- "date": "2026-12-05T09:51:45Z",
+ "version": "2026.12.05-591d589b44a3",
+ "date": "2026-12-05T10:26:25Z",
  "entree": "index.html",
  "modules": [
   "NV_MODULE_Academie.html",
@@ -88,12 +88,12 @@
    "taille": 786512
   },
   "NV_MODULE_Baobab.html": {
-   "sha256": "71ee663d0334682b792550923f5b98e41f6b8feb325b55cc13f42ca802ccfbd7",
-   "taille": 715386
+   "sha256": "83d245f926e3e5b5a270cb2677d3878965bcb4bb76aac7b7a3d76fe713150769",
+   "taille": 725807
   },
   "NV_MODULE_Baobab_leger.html": {
-   "sha256": "d841ec7999a9ff7d30d339d173e3c53d9fad48bef1ab45b7ea7d46960f35cd40",
-   "taille": 710650
+   "sha256": "ad4ae410b1f5d9ecbdbbfa93cf9a04eb8eb6208aeb7318ce6493e1704fd623bf",
+   "taille": 721071
   },
   "NV_MODULE_Battle.html": {
    "sha256": "50cf2ff0da858d8b26d02eb082f1feb44ae8da326c6f052b7995f491f175b271",
@@ -1828,20 +1828,20 @@
    "taille": 17664
   },
   "i18n/baobab/ar.js": {
-   "sha256": "01939ebe511bf1bab58667ae971f49006d4bc70d16fabb8cd903bfc286519103",
-   "taille": 108863
+   "sha256": "9e878ff14c2e49bc5a23438989bc233927242764d74eb35afc7d0130ac0f4f8f",
+   "taille": 110838
   },
   "i18n/baobab/en.js": {
-   "sha256": "b9bfac1b98f858d9b99e9f01a9fad83d39fff664981435e922842bfffe6d1255",
-   "taille": 93176
+   "sha256": "56ca0c42705ab2af298f6fc565ebc3780b51d8db0e5ef2ab45ccb14ec24da107",
+   "taille": 94860
   },
   "i18n/baobab/es.js": {
-   "sha256": "1bded9fa5c33d2f1945829136dd51cbd4c7381e45745dc195c5ad90f1be73bc4",
-   "taille": 96049
+   "sha256": "fd6013e16c53f25d2ce509b81026ef6119a12c44364e48724791613783162c5f",
+   "taille": 97827
   },
   "i18n/baobab/pt.js": {
-   "sha256": "2eb6dcec725470f58e8bb4638c11162878ae2493edc78c75f26b57a1ea4bc9ba",
-   "taille": 96994
+   "sha256": "0f51406671dd73a7c69e6f986bf486532c0497350d48f727e227b679b4764e87",
+   "taille": 98748
   },
   "i18n/etendard/ar.js": {
    "sha256": "78e86cc5841a7fedcdd95056d183477969f597c35059586ea214634c75a9d94b",
@@ -2127,45 +2127,45 @@
    "sha256": "6b128ede7f756962395131d60b99efb3ea47b9756a4e67b619bfa1d4d438738e",
    "taille": 134531
   },
-  "langues/Baobab/ar.80b70f918f.js": {
-   "sha256": "80b70f918f325c32c6a23a5a5addef616e8dc33f41ac2171c9784f7debf36de2",
-   "taille": 108835
+  "langues/Baobab/ar.7c49aa6dfa.js": {
+   "sha256": "7c49aa6dfaa6a9cd836812c2c288b68de87ac26b90bdd8a7f6ad85658e8d5f02",
+   "taille": 110810
   },
-  "langues/Baobab/bm.37d68fc18a.js": {
-   "sha256": "37d68fc18a2c217bb404b9d9bb97181141d9116fe0e18e287cd6ee53aa6b677f",
-   "taille": 99541
+  "langues/Baobab/bm.ed64e61ab8.js": {
+   "sha256": "ed64e61ab896e0ce9cbae3183ccee16541abfb859eba8982fdecba377894a84a",
+   "taille": 101201
   },
-  "langues/Baobab/en.23bbb03f65.js": {
-   "sha256": "23bbb03f65f7fe734f7fa8f584032a936407790c92302a2dffebe9d79f239d36",
-   "taille": 93148
+  "langues/Baobab/en.f064a74f81.js": {
+   "sha256": "f064a74f811b136dadb4f333663083d2345bb92a121de7bdb0fe401c392f0d6c",
+   "taille": 94832
   },
-  "langues/Baobab/es.fca547dffa.js": {
-   "sha256": "fca547dffa4b2f5a3b25456132c6ce60989bd2c4cf83404d66d2f7f2b59094c4",
-   "taille": 96021
+  "langues/Baobab/es.e9f9961021.js": {
+   "sha256": "e9f9961021b0f8bbf7f9adc5ae2666124244872ca354765c29038dbf53b85d1c",
+   "taille": 97799
   },
-  "langues/Baobab/ha.bf305ee7ff.js": {
-   "sha256": "bf305ee7ffd0e9c63e0b8a4e14c595db3ec7128caba851e9f1b3c3434c9aa386",
-   "taille": 97857
+  "langues/Baobab/ha.f6c175e8ec.js": {
+   "sha256": "f6c175e8ec315af7f56fb2ff74a2d2c4d10df3f2f6075c25beb2a912b3ccc891",
+   "taille": 99585
   },
-  "langues/Baobab/ln.ad71cf1c21.js": {
-   "sha256": "ad71cf1c21f1fe01d576954c100d1714a1ce1674e3151a13f31d68bc1c9e52c1",
-   "taille": 98598
+  "langues/Baobab/ln.679e5b403b.js": {
+   "sha256": "679e5b403baf6833342e3787040b785acc46c88bfecf61706df58bcd636788f0",
+   "taille": 100337
   },
-  "langues/Baobab/pt.686ff8a3ac.js": {
-   "sha256": "686ff8a3ac5955c25ca8deff800ecac43ecc744ffa92c749b944d1be843b2525",
-   "taille": 96966
+  "langues/Baobab/pt.908703ea9c.js": {
+   "sha256": "908703ea9c962217811c3fc16341c619a0a700eafd8685189d0738dcae916835",
+   "taille": 98720
   },
-  "langues/Baobab/sw.a365da0757.js": {
-   "sha256": "a365da0757ba864f640fbf31bcfa4e4fa5bd9d4f90a9e05544155e84fdb03193",
-   "taille": 96724
+  "langues/Baobab/sw.6a7142516d.js": {
+   "sha256": "6a7142516d824c83705fdabba1e9c3ebeffe079ab633c973ca088b8f704f4031",
+   "taille": 98414
   },
-  "langues/Baobab/wo.db5815a491.js": {
-   "sha256": "db5815a491cb8cedbb77713341a0abe43cf59f1fd39b1921ec08d4018d1508f0",
-   "taille": 97247
+  "langues/Baobab/wo.e5f1197933.js": {
+   "sha256": "e5f11979333303a8dcdf0eae2375f01961a76cc96587dc74f62c632e6ed2703f",
+   "taille": 98975
   },
-  "langues/Baobab/yo.b425ca9eec.js": {
-   "sha256": "b425ca9eec9c93c11615bf5dced64a9118f2560ee6f91b7265dd88301c456b8d",
-   "taille": 111338
+  "langues/Baobab/yo.5f2c232eb5.js": {
+   "sha256": "5f2c232eb51b6c0aa73d630caf696d0ed1ca97bf7cf1cae3735fc1c26707f269",
+   "taille": 113282
   },
   "langues/Battle/ar.8c4cb0ae77.js": {
    "sha256": "8c4cb0ae7735ec44ca16da16a2dbad15c438fe35879612ecd606a8ba673f911e",
