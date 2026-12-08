@@ -442,7 +442,7 @@ jobs:
           A=(-allowProvisioningUpdates -authenticationKeyPath "$K" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER")
           cd projet/ios
           xcodebuild -workspace Runner.xcworkspace -scheme Runner -configuration Release -destination 'generic/platform=iOS' \
-            -archivePath "$RUNNER_TEMP/NEURAVID.xcarchive" archive DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic "${A[@]}"
+            -archivePath "$RUNNER_TEMP/NEURAVID.xcarchive" archive CODE_SIGNING_ALLOWED=NO DEVELOPMENT_TEAM="$TEAM"
           if [ "${{ needs.reglages.outputs.envoyer }}" = oui ]; then DEST=upload; else DEST=export; fi
           cat > "$RUNNER_TEMP/export.plist" <<EOF
           <?xml version="1.0" encoding="UTF-8"?>
