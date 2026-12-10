@@ -127,6 +127,11 @@ class _EcranNeuravidState extends State<EcranNeuravid> {
   /// Posé avant tout script de chaque page : où sont les autres modules, la langue du téléphone.
   /// Ne pose jamais NV_API_BASE ici : nv-config.js, sur le site, est le seul endroit qui donne l'adresse des serveurs.
   /// Ne pose JAMAIS NV_APERCU (c'est le signal de l'application de démonstration).
+  /// Version iPhone sans achats (10 déc. 2026, règle 2.5.19 de l'App Store) : ni cadeaux payants, ni Super Like payant,
+  /// ni achat de NVCoins dans l'application iPhone. Fixé dans CETTE construction, jamais changé à distance :
+  /// pour rouvrir, passer à false dans une nouvelle version soumise à Apple avec ses achats intégrés déclarés.
+  static const bool kSansAchatsIos = true;
+
   List<UserScript> _scripts(String base) {
     final langue = WidgetsBinding.instance.platformDispatcher.locale.languageCode;
     return [
@@ -137,6 +142,7 @@ if(!window.NV_LANG) window.NV_LANG = ${jsonEncode(langue)};
 window.NV_PLATEFORME = ${jsonEncode(Platform.isIOS ? 'ios' : 'android')};
 window.NV_MAGASIN = ${jsonEncode(Platform.isIOS ? 'app_store' : 'google_play')};
 window.NV_ACHATS_INTEGRES = ${Platform.isIOS ? 'true' : 'false'};
+window.NV_SANS_ACHATS = ${Platform.isIOS && kSansAchatsIos ? 'true' : 'false'};
 ''',
         injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
       ),
