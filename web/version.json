@@ -1,6 +1,6 @@
 {
- "version": "2026.12.11-f868493a5944",
- "date": "2026-12-11T02:47:32Z",
+ "version": "2026.12.11-3841df92440a",
+ "date": "2026-12-11T04:38:02Z",
  "entree": "index.html",
  "modules": [
   "NV_MODULE_Academie.html",
@@ -104,8 +104,8 @@
    "taille": 751136
   },
   "NV_MODULE_ChallengeUniverse.html": {
-   "sha256": "ce9f4d24f3692e6ad184a6942dd654d898e0f7ee90e6b0d13e5e720594bb35c9",
-   "taille": 842172
+   "sha256": "cdd5ab2345d9bfe795774f47f6b8f10c124150be589967d6561edd18beaf3b9c",
+   "taille": 842245
   },
   "NV_MODULE_Champions.html": {
    "sha256": "9b850f7bbb4a26dded90be9d798013ef1f52da80046a877cb78c36a0334a9c78",
