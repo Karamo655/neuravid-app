@@ -4,7 +4,6 @@
  "entree": "index.html",
  "modules": [
   "NV_MODULE_Academie.html",
-  "NV_MODULE_Admin.html",
   "NV_MODULE_Aines.html",
   "NV_MODULE_Arena.html",
   "NV_MODULE_ArenaArts.html",
@@ -71,10 +70,6 @@
   "NV_MODULE_Academie.html": {
    "sha256": "eb233ffa80e21eed42a18fe7a2b7e8478dc8aaf8cb461f76995936dbb1a02087",
    "taille": 200881
-  },
-  "NV_MODULE_Admin.html": {
-   "sha256": "8a2c912bba53454ce2285be7951efdb777a0a843b1573c298a845fa0bb8c087a",
-   "taille": 62226
   },
   "NV_MODULE_Aines.html": {
    "sha256": "cc56afa5904c2acdbe5731377f2613579dd7540a283affedd9f0032477f53925",
@@ -1555,46 +1550,6 @@
   "langues/Academie/yo.245f86784c.js": {
    "sha256": "245f86784c750173ba60ad72620eb44ae47c1ab80267b874722e7f4950940867",
    "taille": 21799
-  },
-  "langues/Admin/ar.70e5d35172.js": {
-   "sha256": "70e5d35172d272c7b931e3fd0021477418c589bdeef9621e0c2908f7eeb86ae4",
-   "taille": 14138
-  },
-  "langues/Admin/bm.bc40165f20.js": {
-   "sha256": "bc40165f20f50ac238638498e9a1cf07d15d9255713122e5d5892bf363a71e42",
-   "taille": 12354
-  },
-  "langues/Admin/en.00f9d65e6a.js": {
-   "sha256": "00f9d65e6aff279b5b86d6ffc75f34cebe3d325d4e5683266d98e731576ec7fd",
-   "taille": 12041
-  },
-  "langues/Admin/es.e29703db17.js": {
-   "sha256": "e29703db17062270332d1040e96f9d0ef942bd1eaee52add67f301b074ac30f9",
-   "taille": 12606
-  },
-  "langues/Admin/ha.7aff948e40.js": {
-   "sha256": "7aff948e4059507f91de8146c18fcc2dee98b113af7e542837dcdac44e921637",
-   "taille": 12216
-  },
-  "langues/Admin/ln.3f6235b85b.js": {
-   "sha256": "3f6235b85bd961d415a55eb4fb1e3b512066d1c030557d26f5be1410974c22ac",
-   "taille": 12373
-  },
-  "langues/Admin/pt.6e2a3a36d5.js": {
-   "sha256": "6e2a3a36d598f4a277828cbfb86f438f61364a341c8e167d7f36b47b589585cb",
-   "taille": 12541
-  },
-  "langues/Admin/sw.eedb61bb9b.js": {
-   "sha256": "eedb61bb9b245bb25b10eea4e913491ea6990a432cb79de1d455e7aebc1fac37",
-   "taille": 12226
-  },
-  "langues/Admin/wo.03b7cd1014.js": {
-   "sha256": "03b7cd1014d3cfeba5b9a57d6e3bcefaaa5b89f959d1a0a91d71312026c46014",
-   "taille": 12092
-  },
-  "langues/Admin/yo.241bd52e07.js": {
-   "sha256": "241bd52e07f5357b4c3b7df5223e36720b8fb43729461b6077adaca68965c343",
-   "taille": 14243
   },
   "langues/Aines/ar.341e50daf5.js": {
    "sha256": "341e50daf52562c1aecf8bf37abd8decc901509d2e25df0c2c014dd52abc3d1e",
