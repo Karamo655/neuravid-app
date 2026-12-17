@@ -14,6 +14,7 @@
 //  - les liens extérieurs (courriel contact@neuravid.com, autres sites) s'ouvrent hors de l'application.
 //
 // L'adresse du site et la page de départ viennent de application/config.env (passées par --dart-define).
+import 'dart:async';
 import 'dart:collection';
 import 'dart:convert';
 import 'dart:io';
@@ -98,7 +99,7 @@ class _EcranNeuravidState extends State<EcranNeuravid> {
     });
     Magasin.instance.demarrer(); // achats intégrés de l'App Store (iPhone) : les achats payés arrivent même après un redémarrage
     IrisNatif.instance.demarrer(); // IRIS ULTRA (étape 5) : le lecteur natif d'Iris, seulement quand la page le demande (Android)
-    _cycle = AppLifecycleListener(onHide: IrisNatif.instance.arrierePlan);
+    _cycle = AppLifecycleListener(onHide: IrisNatif.instance.arrierePlan, onResume: _revenirAuSite);
     Future.delayed(const Duration(seconds: 12), _leverRideau); // jamais bloqué : au plus 12 s
   }
 
@@ -106,6 +107,7 @@ class _EcranNeuravidState extends State<EcranNeuravid> {
 
   @override
   void dispose() {
+    _retour?.cancel();
     _cycle?.dispose();
     super.dispose();
   }
@@ -118,6 +120,7 @@ class _EcranNeuravidState extends State<EcranNeuravid> {
   /// La page est peinte : le logo de l'accueil prend le relais. Après une erreur de chargement, on attend la copie embarquée
   /// (jamais l'écran d'erreur du téléphone).
   void _pagePeinte(WebUri? u) {
+    if (u != null && u.scheme.startsWith('http')) _essaisErreur = 0;
     if (_erreurDepart && u != null && u.scheme.startsWith('http')) return;
     Future.delayed(const Duration(milliseconds: 120), _leverRideau);
   }
@@ -150,12 +153,80 @@ window.NV_SANS_ACHATS = ${Platform.isIOS && kSansAchatsIos ? 'true' : 'false'};
     ];
   }
 
+
+  // 17 déc. 2026 : revenir au site en ligne. Avant, une seule panne de chargement d'une page faisait passer TOUTE
+  // la suite de la séance sur la copie embarquée dans l'application (les pages du jour de sa construction) :
+  // les corrections publiées depuis n'apparaissaient plus. Maintenant : un raté passager est redemandé deux fois,
+  // une navigation annulée n'est pas une panne, et la copie embarquée rend la main au site dès qu'il répond.
+  int _essaisErreur = 0;
+  Timer? _retour;
+  bool _verifEnCours = false;
+
+  Future<bool> _siteJoignable() async {
+    final h = HttpClient()..connectionTimeout = const Duration(seconds: 6);
+    try {
+      final q = await h.getUrl(Uri.parse('${kSite}maj.json?r=${DateTime.now().millisecondsSinceEpoch}'));
+      final r = await q.close().timeout(const Duration(seconds: 8));
+      await r.drain<void>();
+      return r.statusCode == 200;
+    } catch (_) {
+      return false;
+    } finally {
+      h.close(force: true);
+    }
+  }
+
+  Future<void> _revenirAuSite() async {
+    if (!_enSecours || _verifEnCours) return;
+    _verifEnCours = true;
+    try {
+      if (!await _siteJoignable()) return;
+      final c = _controleur;
+      if (c == null || !_enSecours) return;
+      var page = kDepart;
+      final u = (await c.getUrl())?.toString() ?? '';
+      final m = RegExp(r'(NV_MODULE_[A-Za-z_]+\.html|index\.html|demo\.html)').firstMatch(u);
+      if (m != null) page = m.group(1)!;
+      _enSecours = false;
+      _essaisErreur = 0;
+      _retour?.cancel();
+      await c.removeAllUserScripts();
+      await c.addUserScripts(userScripts: _scripts(kSite));
+      await c.loadUrl(urlRequest: URLRequest(url: WebUri(kSite + page)));
+    } finally {
+      _verifEnCours = false;
+    }
+  }
+
+  void _surveillerRetour() {
+    _retour?.cancel();
+    _retour = Timer.periodic(const Duration(seconds: 20), (_) => _revenirAuSite());
+    Future.delayed(const Duration(seconds: 4), _revenirAuSite);
+  }
+
+  Future<void> _erreurPage(InAppWebViewController c, WebResourceRequest requete, WebResourceError erreur) async {
+    if (!(requete.isForMainFrame ?? false)) return;
+    if (erreur.type == WebResourceErrorType.CANCELLED) return; // une autre page a été demandée : pas une panne
+    if (_enSecours) return;
+    final url = requete.url;
+    if (_essaisErreur < 2 && url.scheme.startsWith('http')) {
+      _essaisErreur++;
+      await Future.delayed(Duration(milliseconds: 900 * _essaisErreur));
+      if (!mounted || _enSecours) return;
+      await c.loadUrl(urlRequest: URLRequest(url: url));
+      return;
+    }
+    if (_rideau) _erreurDepart = true;
+    await _passerEnSecours(c);
+  }
+
   Future<void> _passerEnSecours(InAppWebViewController c) async {
     if (_enSecours) return;
     _enSecours = true;
     await c.removeAllUserScripts();
     await c.addUserScripts(userScripts: _scripts(kSecoursBase));
     await c.loadFile(assetFilePath: kSecoursAsset + kDepart);
+    _surveillerRetour();
   }
 
   /// Une adresse du site (ou de la copie embarquée) reste dans l'application ; le reste s'ouvre à l'extérieur.
@@ -437,12 +508,7 @@ window.NV_SANS_ACHATS = ${Platform.isIOS && kSansAchatsIos ? 'true' : 'false'};
               final e = await Permission.locationWhenInUse.request();
               return GeolocationPermissionShowPromptResponse(origin: origine, allow: e.isGranted, retain: false);
             },
-            onReceivedError: (c, requete, erreur) async {
-              if (requete.isForMainFrame ?? false) {
-                if (_rideau) _erreurDepart = true;
-                await _passerEnSecours(c);
-              }
-            },
+            onReceivedError: (c, requete, erreur) => _erreurPage(c, requete, erreur),
             onPageCommitVisible: (c, u) => _pagePeinte(u),
             onLoadStop: (c, u) async => _pagePeinte(u),
             onLoadStart: (c, u) async => IrisNatif.instance.nouvellePage(),
