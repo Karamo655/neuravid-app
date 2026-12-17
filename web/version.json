@@ -1,9 +1,10 @@
 {
- "version": "2026.12.17-072955b5d846",
- "date": "2026-12-17T08:34:56Z",
+ "version": "2026.12.17-af3ea51d66d2",
+ "date": "2026-12-17T12:26:44Z",
  "entree": "index.html",
  "modules": [
   "NV_MODULE_Academie.html",
+  "NV_MODULE_Admin.html",
   "NV_MODULE_Aines.html",
   "NV_MODULE_Arena.html",
   "NV_MODULE_ArenaArts.html",
@@ -70,6 +71,10 @@
   "NV_MODULE_Academie.html": {
    "sha256": "eb233ffa80e21eed42a18fe7a2b7e8478dc8aaf8cb461f76995936dbb1a02087",
    "taille": 200881
+  },
+  "NV_MODULE_Admin.html": {
+   "sha256": "8a2c912bba53454ce2285be7951efdb777a0a843b1573c298a845fa0bb8c087a",
+   "taille": 62226
   },
   "NV_MODULE_Aines.html": {
    "sha256": "cc56afa5904c2acdbe5731377f2613579dd7540a283affedd9f0032477f53925",
@@ -168,8 +173,8 @@
    "taille": 335116
   },
   "NV_MODULE_Home.html": {
-   "sha256": "d22c9741c6cfb0f801f7994886ef8f99b8a8dd7cf90613adbfb9d531caf111d1",
-   "taille": 1329215
+   "sha256": "d67c805c5c9ca7f4eb6517a79dfd1cfa9e86b23048cb1fc99a231a34af38e268",
+   "taille": 1329433
   },
   "NV_MODULE_Iris.html": {
    "sha256": "c05d42bc3d4bc12ea978110d96cb0abdec9bbe30fc9d932c15a59adbf3a9ff25",
@@ -1283,429 +1288,9 @@
    "sha256": "35bea1050c188404663f31787e427e72ededb15521700ac6577fe329b8e2a537",
    "taille": 6632
   },
-  "films/aines.jpg": {
-   "sha256": "6e998953458e0662de85d732a6686e27e00fd83a68831069078132cbbf20ef43",
-   "taille": 18968
-  },
-  "films/aines_fond.mp4": {
-   "sha256": "1b5fea3600e1dd98eb047bb0dd35d09866aa93f532d6ae51b73e9c8ed932f69e",
-   "taille": 1911032
-  },
-  "films/ar/aines.mp4": {
-   "sha256": "5672eddbc832ac2febaf1953a6c71d2331da980dbc9becb9659bc135d7b6f079",
-   "taille": 1609860
-  },
-  "films/ar/cercle.mp4": {
-   "sha256": "2984801544afab8a457f2b31e29bb889af213b6a547cbc0a86025e0c0f7fd1b1",
-   "taille": 1563387
-  },
-  "films/ar/cote.mp4": {
-   "sha256": "98c3acf8f40e19a94334a7134dd898d3335575474ff03e18fe5b2a35589ef332",
-   "taille": 1324553
-  },
-  "films/ar/miroir.mp4": {
-   "sha256": "639a8dfebea6c8038b70086bde6f9315705d3be65e01e108497e1afab507e9b2",
-   "taille": 1414128
-  },
-  "films/ar/pagne.mp4": {
-   "sha256": "4821cf39e28cba33a57b85963a92b722c8cc0d44a9b30166d40c6eb08f2cb427",
-   "taille": 2806985
-  },
-  "films/ar/savoir.mp4": {
-   "sha256": "598d733cc8508dfcc879ab03a3bcdd1ac7fa268859fab3b7ea359f8f592f836f",
-   "taille": 1437736
-  },
-  "films/ar/teint.mp4": {
-   "sha256": "663c4cc278d1ad5092cd8105752083d141fb5d4af826d7bbe4ce6e01a19fe665",
-   "taille": 1416066
-  },
-  "films/ar/tresse.mp4": {
-   "sha256": "8162907d85c5e01ccac0275b672e15c5b8030b24f7a101a31866a9e854ccdbf7",
-   "taille": 1566786
-  },
-  "films/bm/aines.mp4": {
-   "sha256": "2e74aa2e8ec46a28ccdbfaf1e74bd84fa7b88bc1c199934bba19b7f7d3bd5635",
-   "taille": 1610258
-  },
-  "films/bm/cercle.mp4": {
-   "sha256": "e5d88bb86580cfc199dc8c6628fc33ee74aa9f22da3836c3378ad563def8b677",
-   "taille": 1577802
-  },
-  "films/bm/cote.mp4": {
-   "sha256": "da458532765e4fe23bef79ea266252843a40fed8b55d6777731eab33813db7b9",
-   "taille": 1336909
-  },
-  "films/bm/miroir.mp4": {
-   "sha256": "c0160c4471f2cc1cfccf55a6c36ae8a9139e3500f8228a4750a69a8626bea1dc",
-   "taille": 1419837
-  },
-  "films/bm/pagne.mp4": {
-   "sha256": "69d11b0e454d2a325eea7f8e76c173349b3241f3e99a854f9df00c859886b791",
-   "taille": 2816653
-  },
-  "films/bm/savoir.mp4": {
-   "sha256": "41a0df9a07056eca8f79fbbb114cf0ef1db938dd116218f022ce576189e31592",
-   "taille": 1447492
-  },
-  "films/bm/teint.mp4": {
-   "sha256": "96408eed972603e2fa62d6f67083d2934194443d909101db7c81e452800306cf",
-   "taille": 1443497
-  },
-  "films/bm/tresse.mp4": {
-   "sha256": "a93db821fe3c18d335999e6b3e9e818d12f09675d4237d0871e1c5366c1bb326",
-   "taille": 1606691
-  },
-  "films/cercle.jpg": {
-   "sha256": "0f4e8b9488b27f4aa19d49a776af7ac1616a7d6658a9b0914918918d5fa762a6",
-   "taille": 18339
-  },
-  "films/cercle_fond.mp4": {
-   "sha256": "fee0ce8948b3049e4ea8632b27cc0e22bee3e75cb222ea15bbb20d674c67d902",
-   "taille": 1865461
-  },
-  "films/cote.jpg": {
-   "sha256": "456766f386491a659ff0c740dc5e852e542f7f31cb9d580fdc47ab9e31ce4f1e",
-   "taille": 15703
-  },
-  "films/cote_fond.mp4": {
-   "sha256": "2514d8fa51164369c10adcdbbc6586f6e917fea5fdff4ed7eec60c0009355aec",
-   "taille": 1550450
-  },
-  "films/en/aines.mp4": {
-   "sha256": "93d688c861745f5e6528109744e110a4a9af4de5d36c6b045babc7151e5e60c7",
-   "taille": 1629189
-  },
-  "films/en/cercle.mp4": {
-   "sha256": "0e0e767a0c1b20629cc289997024b5e7ecf6943cc8032cbbf01542ed1fe29e72",
-   "taille": 1570352
-  },
-  "films/en/cote.mp4": {
-   "sha256": "4c82ac70212c27ee7c25470b78f56e22ebb78a380f1564ca4ab91782b24e1ea4",
-   "taille": 1334989
-  },
-  "films/en/miroir.mp4": {
-   "sha256": "23e5a8d406345ab1239b25a67917bbad152c085bc9b7b5ab2d5db23e8b7ba9eb",
-   "taille": 1417969
-  },
-  "films/en/pagne.mp4": {
-   "sha256": "565d617a894433fb69524a7c1f179fe8b10fa11e94a7f5fee9a6db8b35117e7b",
-   "taille": 2822155
-  },
-  "films/en/savoir.mp4": {
-   "sha256": "3f2c6afda6890e42fb13a6debd8d5bace3dcdad0a1a77632b55ee9f6816d7316",
-   "taille": 1456722
-  },
-  "films/en/teint.mp4": {
-   "sha256": "3b774004da9710494689dce6cf9b36838ce456e74a46b546a06c14bef7534275",
-   "taille": 1442456
-  },
-  "films/en/tresse.mp4": {
-   "sha256": "9b0cea5ba3830de94d514387b2034bddf7897bebcdd2884b2518b87d1d9a5b03",
-   "taille": 1594411
-  },
-  "films/es/aines.mp4": {
-   "sha256": "24b64102c5e8e06fbf8db139902f249067c0dba54947d3a04399bc2ed310b26b",
-   "taille": 1636138
-  },
-  "films/es/cercle.mp4": {
-   "sha256": "c1f7d2d52682d16b0cbebdadda5563608ec5280dc0d90b410484416082348c26",
-   "taille": 1607404
-  },
-  "films/es/cote.mp4": {
-   "sha256": "a769d7e66059a22efd39404018963caea377ae856a424c902fbc5d4c31fa77ea",
-   "taille": 1333053
-  },
-  "films/es/miroir.mp4": {
-   "sha256": "f4c553e2ae552a23bee7ae0317e0e2f32baca3657ff36a70e07605772017ab78",
-   "taille": 1418868
-  },
-  "films/es/pagne.mp4": {
-   "sha256": "46e2257bcc770010f609482206dec2467f2af0b6af9754ea80529cbe9c799d14",
-   "taille": 2816540
-  },
-  "films/es/savoir.mp4": {
-   "sha256": "2e363ac7d4b53352842e404ffeff2a1f664a5cff6fe1ad2ff784b30ff8cf535d",
-   "taille": 1474864
-  },
-  "films/es/teint.mp4": {
-   "sha256": "50bf18732c8cde69794471954748781ec9c5e272cd462f60edb28f533240fd08",
-   "taille": 1441943
-  },
-  "films/es/tresse.mp4": {
-   "sha256": "a94dc7308ec33df08555b7ed2e5d688652d0b98d2b6fe720ff8ec5948f9bf02c",
-   "taille": 1591773
-  },
   "films/films.json": {
    "sha256": "d91d23c49140e9cb00f1b47bafeb6857ce068e2274447f7f2019190975b9a348",
    "taille": 30446
-  },
-  "films/fr/aines.mp4": {
-   "sha256": "e72e100703981e108a401d967b37fe214a659c503fb08724286034062f16cc79",
-   "taille": 1626626
-  },
-  "films/fr/cercle.mp4": {
-   "sha256": "9fe317fa240fa952c5231379f1c8cf809cea256ea4aa08fa03ec9f0b9aa23bf5",
-   "taille": 1633308
-  },
-  "films/fr/cote.mp4": {
-   "sha256": "f6bfaf95e8fbe1d7ae67a32f09c0ca5dd106e64c369a42700abaf18d87118885",
-   "taille": 1343290
-  },
-  "films/fr/miroir.mp4": {
-   "sha256": "2c8e27ad179e637679a1ffc20896e7ecf9397781e38cb4d2dbd83844ffcafae4",
-   "taille": 1424870
-  },
-  "films/fr/pagne.mp4": {
-   "sha256": "5aef9928fefb721d165fad6069e7615a0b0a4113c9aa2f0c8713155c927c95e0",
-   "taille": 2824547
-  },
-  "films/fr/savoir.mp4": {
-   "sha256": "a9c190f9f9e302add5ebcf62fb44e9a6c8a33a141f3cd99401fe366029baa011",
-   "taille": 1449620
-  },
-  "films/fr/teint.mp4": {
-   "sha256": "f8f1f3400a4737e266ca7e5da46ed6e793bda3e36b734d35e5b5b838baa96bb4",
-   "taille": 1445289
-  },
-  "films/fr/tresse.mp4": {
-   "sha256": "8fccd8bb0c81b4b1f204f7960acb54d2e85c806e6fcf7d0197a3e25fd4b718b4",
-   "taille": 1607387
-  },
-  "films/ha/aines.mp4": {
-   "sha256": "df20c57112bfaae2213d7dbab32ce6c1ba5aae913c538115851f310862fb8fa0",
-   "taille": 1620521
-  },
-  "films/ha/cercle.mp4": {
-   "sha256": "605974d4ecf6b02b63afe934e9192d406d9fe408fc86b297a4bbb6dc9fe4561b",
-   "taille": 1577097
-  },
-  "films/ha/cote.mp4": {
-   "sha256": "21453d679f9bd0d9171a561164932b6a6883f6af08748a13492b8100aa3fda5f",
-   "taille": 1335901
-  },
-  "films/ha/miroir.mp4": {
-   "sha256": "b09997eebdd5736ffb684d400dc28dca0bf0de66d8c175fbf6f76037c2ee5b0b",
-   "taille": 1417560
-  },
-  "films/ha/pagne.mp4": {
-   "sha256": "d81d3228d4eaa8ad2f028bfa43b1ab907588f7410f67144626292765e3058e9f",
-   "taille": 2833525
-  },
-  "films/ha/savoir.mp4": {
-   "sha256": "4a3d9a365afd440ef7b5fa729d60790c257af65441287b274eab638f3cd0591f",
-   "taille": 1445516
-  },
-  "films/ha/teint.mp4": {
-   "sha256": "5a2a79ae5541bb4b221d247e1e437d9d96be60907de24790b058e998507d03a9",
-   "taille": 1451367
-  },
-  "films/ha/tresse.mp4": {
-   "sha256": "9f14e8cc6f3c042769d6d1eb233f73b4d2627abf5c8af0c070ed983a7f101534",
-   "taille": 1604778
-  },
-  "films/ln/aines.mp4": {
-   "sha256": "f665ee4f1b96c1f6ee4e7c8713ab5735e4a42b80e386051061b901c2cf1ff20e",
-   "taille": 1635466
-  },
-  "films/ln/cercle.mp4": {
-   "sha256": "fa8ad39f278445ec28d26d6fc243829f0da3b9991a541c78b6d2e1e193f1785d",
-   "taille": 1630528
-  },
-  "films/ln/cote.mp4": {
-   "sha256": "30a253647a5f3b12eb26f51b7fefff3ee546d7fef634b16940c989da62003633",
-   "taille": 1347559
-  },
-  "films/ln/miroir.mp4": {
-   "sha256": "c9f0b5d2081bc146dc79ffb3f1f14c3fa3739f47a2c5262b37a72511d41ffada",
-   "taille": 1418162
-  },
-  "films/ln/pagne.mp4": {
-   "sha256": "47c19df1ecebf6606d12a0f70f764e4330f67cdeb7bc41fb1f0793fcf77197ea",
-   "taille": 2837001
-  },
-  "films/ln/savoir.mp4": {
-   "sha256": "9aff6102c8e78a465142c3f2d819e87cf4ecf1136fc9bc33e4b8d9732a69a3b5",
-   "taille": 1463246
-  },
-  "films/ln/teint.mp4": {
-   "sha256": "616fd89ad5f0ee85332aa8904b9396916b07880d44b5ec28d664f755eb8b4d66",
-   "taille": 1480550
-  },
-  "films/ln/tresse.mp4": {
-   "sha256": "f91cce05c46fff3689b0e07729bca0dc1ff25e4a465076b6e0d16cb174b03358",
-   "taille": 1610822
-  },
-  "films/miroir.jpg": {
-   "sha256": "cf4adcfbd6d41f2dc9433a1b51d43e33852bc74c02437f1ab2540d6fda47479f",
-   "taille": 16407
-  },
-  "films/miroir_fond.mp4": {
-   "sha256": "cb99add1fc4550006cd126c0e87e7e5e32d19d0fedc2499f098e057ce925ae6f",
-   "taille": 1658733
-  },
-  "films/pagne.jpg": {
-   "sha256": "e85ff1e1b6be1cd1b5da3480b9a9d273e9185202011319ca0125b34b4eb65624",
-   "taille": 38413
-  },
-  "films/pagne_fond.mp4": {
-   "sha256": "863cef9e2571369b0b0439c31c30b530e52acaa134e996c99602095259741ece",
-   "taille": 3484360
-  },
-  "films/pt/aines.mp4": {
-   "sha256": "e05713243f9f525c7c88f7a30236f6450a73e289d17f856e6f0bfcea5d67e8b3",
-   "taille": 1648564
-  },
-  "films/pt/cercle.mp4": {
-   "sha256": "d9ef00d50fdd9c1f6c910e95dd594d68cf64f63b6d724577978d31862f6526ad",
-   "taille": 1634123
-  },
-  "films/pt/cote.mp4": {
-   "sha256": "0647bdcee164747b86bf73431732d80d61da76f632f29488a120b580c61299b1",
-   "taille": 1345745
-  },
-  "films/pt/miroir.mp4": {
-   "sha256": "3c5873a2f6ca81f7b0899b9d44252c320cecb2307985e4eb68112cdc29c0ef2b",
-   "taille": 1416623
-  },
-  "films/pt/pagne.mp4": {
-   "sha256": "ea33ea18e4bbdc3151da5e08d183d0a76f800406215b9df4135907f1d32cb0f4",
-   "taille": 2821814
-  },
-  "films/pt/savoir.mp4": {
-   "sha256": "9420b381451c3d31085795cf9049484459edc580b3972a7b07feb407b86de312",
-   "taille": 1450968
-  },
-  "films/pt/teint.mp4": {
-   "sha256": "a96feaea000e247e3be15c050e8c2aeb210d0a15522743ecc2be3eb357f6c252",
-   "taille": 1453174
-  },
-  "films/pt/tresse.mp4": {
-   "sha256": "379aeedd4e5b04c5e4e0fbbbb754c9b18de3a49538758727918c3bed06237c99",
-   "taille": 1614877
-  },
-  "films/savoir.jpg": {
-   "sha256": "0eb0d4100d4e8346bebf159625b6038ede21733b91288dee5a1c1c88764c8348",
-   "taille": 16948
-  },
-  "films/savoir_fond.mp4": {
-   "sha256": "18ccbe3cbe09e5a498174494f604301a38d0c2bf4777eaf301451d59d0e7658f",
-   "taille": 1708599
-  },
-  "films/sw/aines.mp4": {
-   "sha256": "814571d680ff5a908394e30ae945146c98edb74dec02a3e32833f9e2bb792c03",
-   "taille": 1638559
-  },
-  "films/sw/cercle.mp4": {
-   "sha256": "4187e7006f0941ab92ed8f503ea14038b4c42c59ef40a2c86e1ad59ee8d2aa07",
-   "taille": 1607150
-  },
-  "films/sw/cote.mp4": {
-   "sha256": "42963056a50e6a17fe96e0b314e701842f06bc0517401b897a4d7e33b0db3334",
-   "taille": 1339842
-  },
-  "films/sw/miroir.mp4": {
-   "sha256": "f6c4c7b60c6179592281d5ca75b326c275b8a00c214d263cca7d09f7ada9c52f",
-   "taille": 1416501
-  },
-  "films/sw/pagne.mp4": {
-   "sha256": "20c353b867d25d32cb9449ce93c71e6de2ae902dbfd2449c8db31933a655a018",
-   "taille": 2841823
-  },
-  "films/sw/savoir.mp4": {
-   "sha256": "32f22700968a53e2a9950c24a5705f18d53f52d98113f9ad462ff44b3db4de9b",
-   "taille": 1446870
-  },
-  "films/sw/teint.mp4": {
-   "sha256": "3f9c9ade8d421bb708c8d71e3a0ac2038d38792ff6311f843a267f3656f32361",
-   "taille": 1474206
-  },
-  "films/sw/tresse.mp4": {
-   "sha256": "75a547fd904462ce8e2475d41ac556c7395ef632fc06e7b86b9f56ae8b0480d8",
-   "taille": 1607191
-  },
-  "films/teint.jpg": {
-   "sha256": "864fb003760247ddfac33f71d2dc58bf0600f2f0749306947266e12939a6e958",
-   "taille": 17133
-  },
-  "films/teint_fond.mp4": {
-   "sha256": "ebfc0563ae2c511639e152c29cbba5224c397a63589eb8c2e7191a4e6a40b7f8",
-   "taille": 1645370
-  },
-  "films/tresse.jpg": {
-   "sha256": "1fae914a243c5c358e15b19621617f760982b870927311361f9464e0c5499a5a",
-   "taille": 18146
-  },
-  "films/tresse_fond.mp4": {
-   "sha256": "ec2c51c5d159b167159ae27e2ac3f1fdd0a27c435ea71900b3e3cf0c2fbc4f0f",
-   "taille": 1902222
-  },
-  "films/wo/aines.mp4": {
-   "sha256": "0ad0ac9bb15a612f8dfd9b6117fca92ab3b2f861368746c2ce434bbc6ef04a56",
-   "taille": 1622098
-  },
-  "films/wo/cercle.mp4": {
-   "sha256": "af693b21de4ceb5ff7d914f43c31cc896abc6161e190541045f0c7d0c8d6cb01",
-   "taille": 1593026
-  },
-  "films/wo/cote.mp4": {
-   "sha256": "154b72f362e62edba3706760c364e1c31748b8529aada313e9778f3c0174a305",
-   "taille": 1338816
-  },
-  "films/wo/miroir.mp4": {
-   "sha256": "4f28d4312e5e61070922cf081ad92d293afe9c0e2c4d4962b397ec32bdfdef19",
-   "taille": 1413190
-  },
-  "films/wo/pagne.mp4": {
-   "sha256": "a53164ba4e6530a3bfb62d6dfb5d7eb3f57d10dd83f63128bf6c21d4d9619a24",
-   "taille": 2816582
-  },
-  "films/wo/savoir.mp4": {
-   "sha256": "b418cf32d4a405ce61e99010a36d8f1a7ba14ccc88e6626887263d9c05efb910",
-   "taille": 1447948
-  },
-  "films/wo/teint.mp4": {
-   "sha256": "d9e2b78b2d07b9a5c28150ad151b91ea340ed1f44920fabcd3a7f67aff8da0e7",
-   "taille": 1443079
-  },
-  "films/wo/tresse.mp4": {
-   "sha256": "c59553833168affd6c8abfc7ff4a37639b9fe79566ae71bd4e77ba6e4af2fac1",
-   "taille": 1592049
-  },
-  "films/yo/aines.mp4": {
-   "sha256": "977bc75a43b6da5677ff1fce3b0e2e02f7dee6d1b1f5e2e782d7269356b720f1",
-   "taille": 1638632
-  },
-  "films/yo/cercle.mp4": {
-   "sha256": "0073b4a7982a446e4e341ab340d601b275e96cec8b254caf8681540561f688a9",
-   "taille": 1602644
-  },
-  "films/yo/cote.mp4": {
-   "sha256": "6c68e31553af9980a5b70561a35e07c3442511ce57b531391c23154a271c9c77",
-   "taille": 1333017
-  },
-  "films/yo/miroir.mp4": {
-   "sha256": "a9c13731bd3f1fceed7b4f374528ba2bca1d7049692c80e3388c172bfe790cb2",
-   "taille": 1420353
-  },
-  "films/yo/pagne.mp4": {
-   "sha256": "ec26f326998fdbad20e32a498afce03f31019b504d26223276b8a0aad593c257",
-   "taille": 2826043
-  },
-  "films/yo/savoir.mp4": {
-   "sha256": "e8f6e1c4826acbf6b6badce4402dabc238301cc0d3fb31efd89fff5e2325bd7b",
-   "taille": 1458671
-  },
-  "films/yo/teint.mp4": {
-   "sha256": "a16c31ebe490b3dad207f672d2beb5ed3038a85251023acfb324cb68abdec644",
-   "taille": 1449217
-  },
-  "films/yo/tresse.mp4": {
-   "sha256": "87f567a2a77413b906c61a8051f4c199581cd5e8b8a73ab3d917cb87b7fde907",
-   "taille": 1609636
-  },
-  "flammes3d/art/connexion.webm": {
-   "sha256": "a4002df9e76bc49fe6349a0ac1c042d6fd625d58334a295a1c51a0f84c20ac11",
-   "taille": 105919
   },
   "flammes3d/art/connexion.webp": {
    "sha256": "7b9a763a880a14ef6ee0cd68ffcfd9eb04ff48abe05719d42c17d971b6053e97",
@@ -1735,49 +1320,25 @@
    "sha256": "80ff21dd3827501eeff6ade0fe35d036ae85df9713fcdc0a6c7ff1160339198e",
    "taille": 39842
   },
-  "flammes3d/art/legendaire.webm": {
-   "sha256": "02ff9cc2a734e3781ab4c6eab8fc6ce1e62596387c72e788c6059c9943bf17b8",
-   "taille": 161930
-  },
   "flammes3d/art/legendaire.webp": {
    "sha256": "779dd81b678808f98948db5097ca045a8020b125c387f8d4391ee18faf414265",
    "taille": 15770
-  },
-  "flammes3d/art/musicale.webm": {
-   "sha256": "7dcd2ffaf6a8591497ddb0504657e6cf20c85425736bacdb7d86852be4fb7dbb",
-   "taille": 198309
   },
   "flammes3d/art/musicale.webp": {
    "sha256": "ff0c2a1bb5945ad9dddad685edcf79a6b2334abf9f38e0f44a065ad9c2d9fb0b",
    "taille": 13298
   },
-  "flammes3d/art/naissance.webm": {
-   "sha256": "5adf33972526299a15264dfe74836eb0eb6992ac846d5d8a9619fb21a3c4082a",
-   "taille": 78126
-  },
   "flammes3d/art/naissance.webp": {
    "sha256": "ca524dab0f40e4e6d68e7cc0265d50549b4f102c097444a2801fadd0c8608ab4",
    "taille": 9860
-  },
-  "flammes3d/art/nations.webm": {
-   "sha256": "019add54207c94eaba2f25e7dbea61b303250bf80932ee4d126bd099ac63160d",
-   "taille": 166167
   },
   "flammes3d/art/nations.webp": {
    "sha256": "8b3805ec6a94023eca8ac020b1d9d79a41f0da93d8ea1c54104c314410594f14",
    "taille": 15956
   },
-  "flammes3d/art/protectrice.webm": {
-   "sha256": "3b6564f7f2a7e4ea44fb2d24d85ef56fd69a9fb65c7eba31e652e6de9c6f5f3f",
-   "taille": 150430
-  },
   "flammes3d/art/protectrice.webp": {
    "sha256": "d4bf1102d9382e1edec309051be21f8d8c6f9be6534da1fb43327c6f370ae314",
    "taille": 13750
-  },
-  "flammes3d/connexion.webm": {
-   "sha256": "1444c7cb75f8a4083a219777e11fb1639e83e94b7c69c1fc2192c60d57234943",
-   "taille": 166478
   },
   "flammes3d/connexion.webp": {
    "sha256": "faf76ff03b99ef9700ec195dbbe2c4bbb8679984ccd3fd0d55cc8b1b64a9d767",
@@ -1787,41 +1348,21 @@
    "sha256": "67600cf17536617dbb4639f34ecaa2a13ee6e8b9a2ee738f7754f938979b0179",
    "taille": 153
   },
-  "flammes3d/legendaire.webm": {
-   "sha256": "e822520934b9e6dc640ccd697c9bcc2e0d8299c22ef3be951a22ed41d32e9fbc",
-   "taille": 128366
-  },
   "flammes3d/legendaire.webp": {
    "sha256": "04aff7ece2b1043155088c01cbe0366d77a0f1aac528a66d434610b5e964896e",
    "taille": 18026
-  },
-  "flammes3d/musicale.webm": {
-   "sha256": "a865bb7b41118a44b876c28143331a5610e56fb2cc49d46f099165619c82d99c",
-   "taille": 164207
   },
   "flammes3d/musicale.webp": {
    "sha256": "9bdae372a1c6573cdf1f260728bb4235f0095593de6823cd53f98c8684afda06",
    "taille": 17406
   },
-  "flammes3d/naissance.webm": {
-   "sha256": "0765882d74c97b27519daef149825cecf81ef319ae10b609f13ffdf02617965c",
-   "taille": 118769
-  },
   "flammes3d/naissance.webp": {
    "sha256": "3581b09172f1a79f44ae02b8d46f5ff0cde34a558542157327300689797a3f82",
    "taille": 16872
   },
-  "flammes3d/nations.webm": {
-   "sha256": "aa5346953d8f0307cf82003a657ad510143bea3a720808af512b878b0ca047b1",
-   "taille": 157139
-  },
   "flammes3d/nations.webp": {
    "sha256": "ee9c8403dbae982088ec9535ca1cc2fa6a2836ff1053d91e094b35b107101358",
    "taille": 18038
-  },
-  "flammes3d/protectrice.webm": {
-   "sha256": "65c9b0d19aab2bd50ea47c0abbdc6f41bc729a20b0f7a651276c86ffc62928d6",
-   "taille": 123694
   },
   "flammes3d/protectrice.webp": {
    "sha256": "1269a1b0d7770b3000a456cae2f4a8bc57a85bac21e31302612bba69aa428c14",
@@ -2014,6 +1555,46 @@
   "langues/Academie/yo.245f86784c.js": {
    "sha256": "245f86784c750173ba60ad72620eb44ae47c1ab80267b874722e7f4950940867",
    "taille": 21799
+  },
+  "langues/Admin/ar.70e5d35172.js": {
+   "sha256": "70e5d35172d272c7b931e3fd0021477418c589bdeef9621e0c2908f7eeb86ae4",
+   "taille": 14138
+  },
+  "langues/Admin/bm.bc40165f20.js": {
+   "sha256": "bc40165f20f50ac238638498e9a1cf07d15d9255713122e5d5892bf363a71e42",
+   "taille": 12354
+  },
+  "langues/Admin/en.00f9d65e6a.js": {
+   "sha256": "00f9d65e6aff279b5b86d6ffc75f34cebe3d325d4e5683266d98e731576ec7fd",
+   "taille": 12041
+  },
+  "langues/Admin/es.e29703db17.js": {
+   "sha256": "e29703db17062270332d1040e96f9d0ef942bd1eaee52add67f301b074ac30f9",
+   "taille": 12606
+  },
+  "langues/Admin/ha.7aff948e40.js": {
+   "sha256": "7aff948e4059507f91de8146c18fcc2dee98b113af7e542837dcdac44e921637",
+   "taille": 12216
+  },
+  "langues/Admin/ln.3f6235b85b.js": {
+   "sha256": "3f6235b85bd961d415a55eb4fb1e3b512066d1c030557d26f5be1410974c22ac",
+   "taille": 12373
+  },
+  "langues/Admin/pt.6e2a3a36d5.js": {
+   "sha256": "6e2a3a36d598f4a277828cbfb86f438f61364a341c8e167d7f36b47b589585cb",
+   "taille": 12541
+  },
+  "langues/Admin/sw.eedb61bb9b.js": {
+   "sha256": "eedb61bb9b245bb25b10eea4e913491ea6990a432cb79de1d455e7aebc1fac37",
+   "taille": 12226
+  },
+  "langues/Admin/wo.03b7cd1014.js": {
+   "sha256": "03b7cd1014d3cfeba5b9a57d6e3bcefaaa5b89f959d1a0a91d71312026c46014",
+   "taille": 12092
+  },
+  "langues/Admin/yo.241bd52e07.js": {
+   "sha256": "241bd52e07f5357b4c3b7df5223e36720b8fb43729461b6077adaca68965c343",
+   "taille": 14243
   },
   "langues/Aines/ar.341e50daf5.js": {
    "sha256": "341e50daf52562c1aecf8bf37abd8decc901509d2e25df0c2c014dd52abc3d1e",
@@ -2783,44 +2364,44 @@
    "sha256": "26f87bfc31b392dfabe9e1a591dac35b73efcc0f5f5d6a2314f526849452b13e",
    "taille": 14344
   },
-  "langues/Home/ar.d5c69cec36.js": {
-   "sha256": "d5c69cec36a768b099124541e1666e4b87cb49b1db7e1d9e8862bb86f8bed6cf",
+  "langues/Home/ar.9282d531c4.js": {
+   "sha256": "9282d531c43db151a1e39b4cc23f71c739585ab3b020509c5a1c33b642a485b9",
    "taille": 75923
   },
-  "langues/Home/bm.bbca37a8cb.js": {
-   "sha256": "bbca37a8cb6e7077e31e3205611a435bc8165fbc746e7d3fdae0025c07642470",
+  "langues/Home/bm.b3d2463376.js": {
+   "sha256": "b3d24633761dda174d8a1d8a389ead14639b31058cfa537f713a41c0a462aaa7",
    "taille": 65597
   },
-  "langues/Home/en.7e183edcaf.js": {
-   "sha256": "7e183edcaf164028ce5ed3bfbcd846b351f8a7e8704727601bf3a56e13ad78da",
+  "langues/Home/en.c6e200f69b.js": {
+   "sha256": "c6e200f69b9882dbe5e745828a812f87b6f293b88b5c4363622f20d34abe61e5",
    "taille": 63786
   },
-  "langues/Home/es.3e4bb13d7e.js": {
-   "sha256": "3e4bb13d7ea0b2f4c2ce48abf5263f3ea0a1a5940ce49e4e97db118af6f98c4c",
+  "langues/Home/es.dd31b5e419.js": {
+   "sha256": "dd31b5e419c6bcad103da74738d4af54e399f2a8fe9e9c5a3bc0747ec733f484",
    "taille": 66502
   },
-  "langues/Home/ha.78f8ada6d1.js": {
-   "sha256": "78f8ada6d1f2f353345ede102910bd0101d6dd89676c3ff0563ea7572c99b907",
+  "langues/Home/ha.ffae0ff491.js": {
+   "sha256": "ffae0ff4914312bdeb1b6751c84cc17eb53b8b6847a5484f7ed90eb9aa65a859",
    "taille": 65071
   },
-  "langues/Home/ln.cf5cc10c9b.js": {
-   "sha256": "cf5cc10c9b6f8375189b49d806ba72c9c2eef2f6f2b606c60db721904ff5659a",
+  "langues/Home/ln.b4413da204.js": {
+   "sha256": "b4413da2049cfe95fb7408630f043c2416a01e1ff46e14c0e1b21229cc108eb7",
    "taille": 66870
   },
-  "langues/Home/pt.a86842b5f6.js": {
-   "sha256": "a86842b5f677470ba0c55ed03522b21e9f3355ecb3af26e6eca76bc7fee4b505",
+  "langues/Home/pt.7b30e3e31e.js": {
+   "sha256": "7b30e3e31ed7a518044ddf056659808836aecbfee793147cda61490ddb1b7c9a",
    "taille": 66428
   },
-  "langues/Home/sw.22bdbf77e6.js": {
-   "sha256": "22bdbf77e694d18c644807ce52b34851cc29c2214b66edf20d82a40b4a87c2e5",
+  "langues/Home/sw.aba94453fb.js": {
+   "sha256": "aba94453fb9dfeaff9dd2a2e05382af9d1cdf00451a97627308239c4e16f4295",
    "taille": 64745
   },
-  "langues/Home/wo.747bceeb4c.js": {
-   "sha256": "747bceeb4c0f701fc27606aab951493fd6e537a9604cfbf44691540797feae16",
+  "langues/Home/wo.9ec586c0af.js": {
+   "sha256": "9ec586c0af1d7971b99a62124c786cf8b37e6abf9488ff5169ba09981d197019",
    "taille": 64073
   },
-  "langues/Home/yo.7649bfc837.js": {
-   "sha256": "7649bfc837c5d00145e249680d2f2fceb8270723ed151ae72104adfe9adfd8ff",
+  "langues/Home/yo.cfb31a0f56.js": {
+   "sha256": "cfb31a0f56534a927f886f726ba2f38000a2e25be0c564bcec9b0160ec699bb2",
    "taille": 76533
   },
   "langues/Iris/ar.ca9ea68b4d.js": {
