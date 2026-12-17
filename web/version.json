@@ -1,6 +1,6 @@
 {
- "version": "2026.12.17-af3ea51d66d2",
- "date": "2026-12-17T12:26:44Z",
+ "version": "2026.12.17-9b9500863b72",
+ "date": "2026-12-17T15:54:32Z",
  "entree": "index.html",
  "modules": [
   "NV_MODULE_Academie.html",
@@ -100,8 +100,8 @@
    "taille": 642839
   },
   "NV_MODULE_CallUniverse.html": {
-   "sha256": "a36ff48786ab11e6bf702145a4164bc8800bf2151b641e07f0d27385ebc7f75a",
-   "taille": 751513
+   "sha256": "bbda0580d9ed60733d4f600ed1a22947a21f956e737fd066300d0cd425fb9980",
+   "taille": 752542
   },
   "NV_MODULE_ChallengeUniverse.html": {
    "sha256": "5e104bcd01ba20f43f9fa5c3c09d2d7be317695eb0c1521f189f63cf22012a66",
@@ -1287,6 +1287,10 @@
    "sha256": "d91d23c49140e9cb00f1b47bafeb6857ce068e2274447f7f2019190975b9a348",
    "taille": 30446
   },
+  "flammes3d/art/connexion.webm": {
+   "sha256": "a4002df9e76bc49fe6349a0ac1c042d6fd625d58334a295a1c51a0f84c20ac11",
+   "taille": 105919
+  },
   "flammes3d/art/connexion.webp": {
    "sha256": "7b9a763a880a14ef6ee0cd68ffcfd9eb04ff48abe05719d42c17d971b6053e97",
    "taille": 12850
@@ -1315,25 +1319,49 @@
    "sha256": "80ff21dd3827501eeff6ade0fe35d036ae85df9713fcdc0a6c7ff1160339198e",
    "taille": 39842
   },
+  "flammes3d/art/legendaire.webm": {
+   "sha256": "02ff9cc2a734e3781ab4c6eab8fc6ce1e62596387c72e788c6059c9943bf17b8",
+   "taille": 161930
+  },
   "flammes3d/art/legendaire.webp": {
    "sha256": "779dd81b678808f98948db5097ca045a8020b125c387f8d4391ee18faf414265",
    "taille": 15770
+  },
+  "flammes3d/art/musicale.webm": {
+   "sha256": "7dcd2ffaf6a8591497ddb0504657e6cf20c85425736bacdb7d86852be4fb7dbb",
+   "taille": 198309
   },
   "flammes3d/art/musicale.webp": {
    "sha256": "ff0c2a1bb5945ad9dddad685edcf79a6b2334abf9f38e0f44a065ad9c2d9fb0b",
    "taille": 13298
   },
+  "flammes3d/art/naissance.webm": {
+   "sha256": "5adf33972526299a15264dfe74836eb0eb6992ac846d5d8a9619fb21a3c4082a",
+   "taille": 78126
+  },
   "flammes3d/art/naissance.webp": {
    "sha256": "ca524dab0f40e4e6d68e7cc0265d50549b4f102c097444a2801fadd0c8608ab4",
    "taille": 9860
+  },
+  "flammes3d/art/nations.webm": {
+   "sha256": "019add54207c94eaba2f25e7dbea61b303250bf80932ee4d126bd099ac63160d",
+   "taille": 166167
   },
   "flammes3d/art/nations.webp": {
    "sha256": "8b3805ec6a94023eca8ac020b1d9d79a41f0da93d8ea1c54104c314410594f14",
    "taille": 15956
   },
+  "flammes3d/art/protectrice.webm": {
+   "sha256": "3b6564f7f2a7e4ea44fb2d24d85ef56fd69a9fb65c7eba31e652e6de9c6f5f3f",
+   "taille": 150430
+  },
   "flammes3d/art/protectrice.webp": {
    "sha256": "d4bf1102d9382e1edec309051be21f8d8c6f9be6534da1fb43327c6f370ae314",
    "taille": 13750
+  },
+  "flammes3d/connexion.webm": {
+   "sha256": "1444c7cb75f8a4083a219777e11fb1639e83e94b7c69c1fc2192c60d57234943",
+   "taille": 166478
   },
   "flammes3d/connexion.webp": {
    "sha256": "faf76ff03b99ef9700ec195dbbe2c4bbb8679984ccd3fd0d55cc8b1b64a9d767",
@@ -1343,21 +1371,41 @@
    "sha256": "67600cf17536617dbb4639f34ecaa2a13ee6e8b9a2ee738f7754f938979b0179",
    "taille": 153
   },
+  "flammes3d/legendaire.webm": {
+   "sha256": "e822520934b9e6dc640ccd697c9bcc2e0d8299c22ef3be951a22ed41d32e9fbc",
+   "taille": 128366
+  },
   "flammes3d/legendaire.webp": {
    "sha256": "04aff7ece2b1043155088c01cbe0366d77a0f1aac528a66d434610b5e964896e",
    "taille": 18026
+  },
+  "flammes3d/musicale.webm": {
+   "sha256": "a865bb7b41118a44b876c28143331a5610e56fb2cc49d46f099165619c82d99c",
+   "taille": 164207
   },
   "flammes3d/musicale.webp": {
    "sha256": "9bdae372a1c6573cdf1f260728bb4235f0095593de6823cd53f98c8684afda06",
    "taille": 17406
   },
+  "flammes3d/naissance.webm": {
+   "sha256": "0765882d74c97b27519daef149825cecf81ef319ae10b609f13ffdf02617965c",
+   "taille": 118769
+  },
   "flammes3d/naissance.webp": {
    "sha256": "3581b09172f1a79f44ae02b8d46f5ff0cde34a558542157327300689797a3f82",
    "taille": 16872
   },
+  "flammes3d/nations.webm": {
+   "sha256": "aa5346953d8f0307cf82003a657ad510143bea3a720808af512b878b0ca047b1",
+   "taille": 157139
+  },
   "flammes3d/nations.webp": {
    "sha256": "ee9c8403dbae982088ec9535ca1cc2fa6a2836ff1053d91e094b35b107101358",
    "taille": 18038
+  },
+  "flammes3d/protectrice.webm": {
+   "sha256": "65c9b0d19aab2bd50ea47c0abbdc6f41bc729a20b0f7a651276c86ffc62928d6",
+   "taille": 123694
   },
   "flammes3d/protectrice.webp": {
    "sha256": "1269a1b0d7770b3000a456cae2f4a8bc57a85bac21e31302612bba69aa428c14",
