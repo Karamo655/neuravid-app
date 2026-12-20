@@ -116,3 +116,9 @@ Apple Guideline 3.1.1: in the iPhone app, NVCoins are bought **only** with Apple
 - iPhone: when `FIREBASE_PROJET` is set, the workflow adds `aps-environment=production` and `UIBackgroundModes: remote-notification`. Karamo uploads the APNs key in the Firebase console himself.
 - Tapping an alert opens `NV_MODULE_Notifications.html#id=…` (or Palabre for a call).
 - Server side: set `ALERTES_APPLICATION` (secret `nv-fcm-compte-service`, the Firebase service account JSON) and redeploy the socle (v131 package). The socle now sends a visible title and text in the device language.
+
+## Update 20 December 2026 — screen stays on during video playback
+
+- New file `lib/ecran.dart` and the JavaScript handler `nvEcranEveille` (registered in `lib/main.dart`).
+- Package `wakelock_plus` is added by the workflow (Android and iOS).
+- The page sends `true` while a video plays and `false` when it stops; the app keeps the screen on only in the foreground. Before: iPhone went to sleep after a few minutes of watching.
