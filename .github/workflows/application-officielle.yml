@@ -111,7 +111,7 @@ jobs:
           cp application/android/magasin_android.dart projet/lib/magasin.dart   # 20 déc. 2026 : aucun achat intégré sur Android (pas de Play Billing)
           rm -rf projet/test && cp -r application/test projet/test
           mkdir -p projet/assets && cp application/pont.js projet/assets/pont.js
-          cd projet && flutter pub add flutter_inappwebview:^6.1.5 permission_handler:^11.3.1 url_launcher:^6.3.0 share_plus:^10.1.4 gal:^2.3.1 path_provider:^2.1.5 firebase_core:^3.15.2 firebase_messaging:^15.2.10
+          cd projet && flutter pub add flutter_inappwebview:^6.1.5 permission_handler:^11.3.1 url_launcher:^6.3.0 share_plus:^10.1.4 gal:^2.3.1 path_provider:^2.1.5 firebase_core:^3.15.2 firebase_messaging:^15.2.10 wakelock_plus
       - name: Essais du pont (Dart)
         run: cd projet && flutter test
       - name: Embarquer le site (copie hors connexion)
@@ -368,7 +368,7 @@ jobs:
           cp application/lib/*.dart projet/lib/
           rm -rf projet/test && cp -r application/test projet/test
           mkdir -p projet/assets && cp application/pont.js projet/assets/pont.js
-          cd projet && flutter pub add flutter_inappwebview:^6.1.5 permission_handler:^11.3.1 url_launcher:^6.3.0 share_plus:^10.1.4 gal:^2.3.1 path_provider:^2.1.5 in_app_purchase:^3.2.0 firebase_core:^3.15.2 firebase_messaging:^15.2.10
+          cd projet && flutter pub add flutter_inappwebview:^6.1.5 permission_handler:^11.3.1 url_launcher:^6.3.0 share_plus:^10.1.4 gal:^2.3.1 path_provider:^2.1.5 in_app_purchase:^3.2.0 firebase_core:^3.15.2 firebase_messaging:^15.2.10 wakelock_plus
       - name: Essais du pont (Dart)
         run: cd projet && flutter test
       - name: Embarquer le site (copie hors connexion)

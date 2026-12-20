@@ -28,6 +28,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'alertes.dart';
+import 'ecran.dart';
 import 'iris_natif.dart';
 import 'magasin.dart';
 import 'pont.dart';
@@ -98,6 +99,7 @@ class _EcranNeuravidState extends State<EcranNeuravid> {
       if (c != null) c.loadUrl(urlRequest: URLRequest(url: WebUri(kSite + chemin)));
     });
     Magasin.instance.demarrer(); // achats intégrés de l'App Store (iPhone) : les achats payés arrivent même après un redémarrage
+    Ecran.instance.demarrer(); // 20 déc. 2026 : l'écran reste allumé tant qu'une vidéo joue
     IrisNatif.instance.demarrer(); // IRIS ULTRA (étape 5) : le lecteur natif d'Iris, seulement quand la page le demande (Android)
     _cycle = AppLifecycleListener(onHide: IrisNatif.instance.arrierePlan, onResume: _revenirAuSite);
     Future.delayed(const Duration(seconds: 12), _leverRideau); // jamais bloqué : au plus 12 s
@@ -462,6 +464,7 @@ window.NV_SANS_ACHATS = ${Platform.isIOS && kSansAchatsIos ? 'true' : 'false'};
               if (Platform.isAndroid) c.addJavaScriptHandler(handlerName: 'nvIrisNatif', callback: IrisNatif.instance.gerer);
               c.addJavaScriptHandler(handlerName: 'nvJetonAppareil', callback: Alertes.instance.jeton);
               c.addJavaScriptHandler(handlerName: 'nvMagasin', callback: Magasin.instance.gerer);
+              c.addJavaScriptHandler(handlerName: 'nvEcranEveille', callback: Ecran.instance.gerer);   // 20 déc. 2026 : écran allumé pendant la lecture
               c.addJavaScriptHandler(handlerName: 'nvEvent', callback: _evenement);
               c.addJavaScriptHandler(handlerName: 'nvEnregistrer', callback: _morceau);
               c.addJavaScriptHandler(handlerName: 'nvTelecharger', callback: _morceau);
