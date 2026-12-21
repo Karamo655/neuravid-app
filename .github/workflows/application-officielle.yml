@@ -344,7 +344,7 @@ jobs:
   ios:
     needs: reglages
     if: needs.reglages.outputs.ios == 'oui'
-    runs-on: macos-26   # Xcode 26 et le SDK iOS 26 : exigés par l'App Store depuis le 28 avril 2026
+    runs-on: xcode-27   # Xcode 27 et le SDK iOS 27 (avertissement ITMS-90725 du 20 déc. 2026 : exigés par l'App Store à partir d'avril 2027 ; avant : macos-26, Xcode 26.6)
     timeout-minutes: 90
     env:
       NOM: ${{ needs.reglages.outputs.nom }}
