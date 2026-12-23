@@ -1,6 +1,6 @@
 {
- "version": "2026.12.23-0149c24bc81e",
- "date": "2026-12-23T04:10:11Z",
+ "version": "2026.12.23-25167a807c56",
+ "date": "2026-12-23T05:40:37Z",
  "entree": "index.html",
  "modules": [
   "NV_MODULE_Academie.html",
@@ -292,8 +292,8 @@
    "taille": 199690
   },
   "NV_MODULE_TalentJour.html": {
-   "sha256": "9c4bc07349900ddb88ffbc63acf8d338f1321a77edc0c06fb7c538b138f12280",
-   "taille": 192037
+   "sha256": "89fb18c5cca147687d5f87039e4598ce16f4b89f3dab9777d5f337f31e9782e2",
+   "taille": 194929
   },
   "NV_MODULE_TalentMatch.html": {
    "sha256": "bf688512c088a99972277ba140ff365396c5af926b632f1ea0fec49f1376ded3",
@@ -3283,45 +3283,45 @@
    "sha256": "85659fd951b90f90cf9be66330b3276dfea281f473cb7a1730950f418320dd85",
    "taille": 11781
   },
-  "langues/TalentJour/ar.1c983f7184.js": {
-   "sha256": "1c983f7184d5182271ff436a6ec286d3499701a01240dfa012167a2a17fe8927",
-   "taille": 8862
+  "langues/TalentJour/ar.3138555177.js": {
+   "sha256": "313855517748e48bb394f59949eac4dd16dc0ab640dc56b4f2bdfacd4e0edc0b",
+   "taille": 9801
   },
-  "langues/TalentJour/bm.ceb06b4c93.js": {
-   "sha256": "ceb06b4c93f8458ae2c567362eb9cb0ad14dd1ca7f2f1ecb9900869018f69478",
-   "taille": 7232
+  "langues/TalentJour/bm.cd0f426684.js": {
+   "sha256": "cd0f42668404254a69a0297404532f45d4ba0ff75df6b8e1f73e7153ca5e4388",
+   "taille": 8025
   },
-  "langues/TalentJour/en.e1ff54e1aa.js": {
-   "sha256": "e1ff54e1aab9521a69b9f670865286b631eddc7d3c73a1c421735ffc2ec39c2a",
-   "taille": 7328
+  "langues/TalentJour/en.ae6fc202df.js": {
+   "sha256": "ae6fc202df7f32c26de3436a7c44708ad5ab76b5959348076b3a12cdc5f16b5b",
+   "taille": 8125
   },
-  "langues/TalentJour/es.2210274a28.js": {
-   "sha256": "2210274a28546a2226bc03925b229180e15825b3f7355f93aef081d220c1e40e",
-   "taille": 7549
+  "langues/TalentJour/es.626681396c.js": {
+   "sha256": "626681396c6496313ab71b5b196e9fe90d0f5835e374aec1160dcbcb2349080e",
+   "taille": 8366
   },
-  "langues/TalentJour/ha.7dcb4aea29.js": {
-   "sha256": "7dcb4aea2984797e2b0755b6f1fcaf5660fc6a7bf92232be001389ae90234798",
-   "taille": 7440
+  "langues/TalentJour/ha.ba328f9f3a.js": {
+   "sha256": "ba328f9f3a685f0342a6bdaba1dd4ab484c79cdf0bb2c109d0dcc3322b0994de",
+   "taille": 8242
   },
-  "langues/TalentJour/ln.7655be803e.js": {
-   "sha256": "7655be803e5b4bd27c85f53d85ae628dd31fe9422ab665dfad1a747cb7989d22",
-   "taille": 7491
+  "langues/TalentJour/ln.da853fef65.js": {
+   "sha256": "da853fef655ed9e00d23c251ccf0fe08f19cb5bf5122fb01649e854edcc5f7eb",
+   "taille": 8308
   },
-  "langues/TalentJour/pt.8a878c99a5.js": {
-   "sha256": "8a878c99a5d2e3c43ed95b36e7b520e6a98cacfca51d1e9ef75e893b62250a49",
-   "taille": 7637
+  "langues/TalentJour/pt.9364d55f72.js": {
+   "sha256": "9364d55f725aca5a37916b5590fd1e9b086b396aa2dc70d9869b43b31ab5a142",
+   "taille": 8442
   },
-  "langues/TalentJour/sw.f514943438.js": {
-   "sha256": "f514943438b3acf16706dfe019540319f3bf4d06c28ce0c4355b5511e6724121",
-   "taille": 7395
+  "langues/TalentJour/sw.245ab5845d.js": {
+   "sha256": "245ab5845dabeaeaaabc1754ea6ddb33693586869eae60744923cea0f649a18c",
+   "taille": 8177
   },
-  "langues/TalentJour/wo.9a74e9e03b.js": {
-   "sha256": "9a74e9e03bec1d805d20637543c9e771f220bc65719a64f46d4de6e17e27c96f",
-   "taille": 7339
+  "langues/TalentJour/wo.980fec12b7.js": {
+   "sha256": "980fec12b7406dba8ab93629097abfec056626aa830788ce7fc66783f1be4a21",
+   "taille": 8131
   },
-  "langues/TalentJour/yo.8d1864ed26.js": {
-   "sha256": "8d1864ed2603de3257772cca85a5f2b285015830163bab235ee93abd6bda9064",
-   "taille": 8844
+  "langues/TalentJour/yo.19046dea8f.js": {
+   "sha256": "19046dea8f0aea70a7e2e1e8fd4144e790e652b498e736c51ce472b5eb4e02ad",
+   "taille": 9784
   },
   "langues/TalentMatch/ar.515de59640.js": {
    "sha256": "515de596407d8f937d66df23c68ed260c497586add7386b5c9e8287d0437a7c3",
