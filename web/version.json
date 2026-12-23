@@ -1,6 +1,6 @@
 {
- "version": "2026.12.23-ef5077b8443a",
- "date": "2026-12-23T01:22:07Z",
+ "version": "2026.12.23-d1b3e5d5d94a",
+ "date": "2026-12-23T02:19:09Z",
  "entree": "index.html",
  "modules": [
   "NV_MODULE_Academie.html",
@@ -104,8 +104,8 @@
    "taille": 756314
   },
   "NV_MODULE_ChallengeUniverse.html": {
-   "sha256": "9713913585774490d0eb3add09a764f285c4c4c886833371c0180b33bbd6fa7d",
-   "taille": 852266
+   "sha256": "3153f426c0e5780fd444c2a054b4acaf440a5ec8c346a1ae36105265c90844fc",
+   "taille": 906082
   },
   "NV_MODULE_Champions.html": {
    "sha256": "5a38c6be3345cd81bcc09c49d2be7c1e70430cae8d2a813c7d87cb936d4db187",
@@ -176,12 +176,12 @@
    "taille": 2361157
   },
   "NV_MODULE_Live.html": {
-   "sha256": "fa0a7b0e283f7d5b4f5ed3d5a0bd6c3004ac8568d30e9e1dcc02973c9aa87a43",
-   "taille": 1054159
+   "sha256": "e0c2fb5c55ef0130ff81f41096bc5dee362134486d747fe5eb004508031038f1",
+   "taille": 1108708
   },
   "NV_MODULE_Live_leger.html": {
-   "sha256": "c9e6bc8560a73232f492d7d6f1727fc5dca970b117bf4d26f35f63bc4b0f3028",
-   "taille": 1054183
+   "sha256": "e668af8fdc842052ccee0dace02b256a66ae50431877728aa1fdfe21c65fbba9",
+   "taille": 1108732
   },
   "NV_MODULE_LoveUniverse.html": {
    "sha256": "93ecd78b8e0e39ac356422110131b371c9ec4d4d86027e2fc3908829ccf29949",
