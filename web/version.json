@@ -1,6 +1,6 @@
 {
- "version": "2026.12.23-ccb50d9d2857",
- "date": "2026-12-23T10:56:21Z",
+ "version": "2026.12.23-51c4db659eb1",
+ "date": "2026-12-23T11:18:20Z",
  "entree": "index.html",
  "modules": [
   "NV_MODULE_Academie.html",
@@ -264,8 +264,8 @@
    "taille": 124329
   },
   "NV_MODULE_SansFrontieres.html": {
-   "sha256": "4ff6504a212efabb35c33359ba41e6afb3cf11b7af39d13d980dfb3b65969257",
-   "taille": 196789
+   "sha256": "cbbd2d8b0225cceb29ffd07677f37e4b912e2b572ef04880b426273b9d2b343c",
+   "taille": 205142
   },
   "NV_MODULE_Savoir.html": {
    "sha256": "fc444dfc8be733f1135b372a0db11293614910909ba91046fc2d6f6d66665a57",
@@ -3443,45 +3443,45 @@
    "sha256": "03bb0e10b52cc1b3b74e50b306e60e8cb05aa45c23daa3b5fe1e0dad8bf8b111",
    "taille": 6179
   },
-  "langues/SansFrontieres/ar.76e2549544.js": {
-   "sha256": "76e2549544631b60634ce2341e07112747690706ca72c707c89a286eba3b625e",
-   "taille": 15483
+  "langues/SansFrontieres/ar.76ab356855.js": {
+   "sha256": "76ab356855847e8cc15298ca632811b3bd72287fa5d31d703bcf68a96a3fef6b",
+   "taille": 18172
   },
-  "langues/SansFrontieres/bm.b5e003a190.js": {
-   "sha256": "b5e003a19051d9444b1c104309671d87709d50b12527804f74a8e6c0c4414a6e",
-   "taille": 13377
+  "langues/SansFrontieres/bm.18a4ff93fc.js": {
+   "sha256": "18a4ff93fce89a8b8f8c8ebf01d301a208f6bb8b4e9f48f216c25fd84094a2b5",
+   "taille": 15612
   },
-  "langues/SansFrontieres/en.169d5cd7b1.js": {
-   "sha256": "169d5cd7b118cfe1a90530ab1ed0a98eda214a0a58e2ae90441fb1774f278e16",
-   "taille": 13314
+  "langues/SansFrontieres/en.5ca14191bc.js": {
+   "sha256": "5ca14191bc7b6a763c5da57762c4c180b5e25ab9a1120293618822f0ba16a981",
+   "taille": 15661
   },
-  "langues/SansFrontieres/es.c8e95c5d40.js": {
-   "sha256": "c8e95c5d4044d374997c6581373e62d9cb29a2359447e0c28351287cc75bb82d",
-   "taille": 13795
+  "langues/SansFrontieres/es.668f9c5580.js": {
+   "sha256": "668f9c55806cdc8ba7f2beccfa1bf2edfc473f0c5372551c82198ce88e2fd56d",
+   "taille": 16193
   },
-  "langues/SansFrontieres/ha.168d9a7145.js": {
-   "sha256": "168d9a7145a0b3cc891ddfcde616bac21bc885192846615416ba081945b4953f",
-   "taille": 13276
+  "langues/SansFrontieres/ha.d87b32385f.js": {
+   "sha256": "d87b32385f56681fdb2f60e702e544ebb7e6ba32f6284c9cdb6ba2a1ed27b5d7",
+   "taille": 15646
   },
-  "langues/SansFrontieres/ln.b22123123c.js": {
-   "sha256": "b22123123c40b46370e16b1d5e048e8656c4279d8a1956f6fa25de92d66fbfbb",
-   "taille": 13514
+  "langues/SansFrontieres/ln.8ba0986a9f.js": {
+   "sha256": "8ba0986a9f96d9d5d78269be2687c3186decd7d37f1af852ee32ba05cf3576bd",
+   "taille": 15887
   },
-  "langues/SansFrontieres/pt.b9376cdc40.js": {
-   "sha256": "b9376cdc40ad1ce03d49358dfd10ddc77363d70fd21095cde85566afbb96298d",
-   "taille": 13865
+  "langues/SansFrontieres/pt.fff5abe23f.js": {
+   "sha256": "fff5abe23f0ddcaf13cc9b46537a924351b526e23801b8e0448256ce6273b73b",
+   "taille": 16295
   },
-  "langues/SansFrontieres/sw.640ef4648f.js": {
-   "sha256": "640ef4648f6cee978ae75e3407a341e9caf1e56f1d573b95c4ab474f1e8119c0",
-   "taille": 13340
+  "langues/SansFrontieres/sw.fc36ad79e7.js": {
+   "sha256": "fc36ad79e7fad17a6d4d923b917e8c67bf53ce8bc189b2552ae957933cef9a25",
+   "taille": 15699
   },
-  "langues/SansFrontieres/wo.7acc57acb0.js": {
-   "sha256": "7acc57acb04433169c11e71488d0620884f40703c4f829e1a6c33e62665562d8",
-   "taille": 12962
+  "langues/SansFrontieres/wo.e2514e7fe0.js": {
+   "sha256": "e2514e7fe06f10aaf36374a01cb4517f5090772a7fb7b9a237e4d1462ff95c47",
+   "taille": 15256
   },
-  "langues/SansFrontieres/yo.6e32df2b07.js": {
-   "sha256": "6e32df2b074543458e9e0cc373c49236be4bbc0fb322c5d212f9968c3107f3fc",
-   "taille": 15686
+  "langues/SansFrontieres/yo.df970380d1.js": {
+   "sha256": "df970380d1e0f2b6db7d390ac044a4713b47a5aa55cb6f9ccf7d030e9a58c073",
+   "taille": 18325
   },
   "langues/Savoir/ar.92839dc7fd.js": {
    "sha256": "92839dc7fdc8bbf5343e4013a44c496b79bb897264eeaad8ea9eafebb92c8c6f",
