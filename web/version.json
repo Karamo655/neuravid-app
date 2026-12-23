@@ -1,6 +1,6 @@
 {
- "version": "2026.12.23-614aaa08b031",
- "date": "2026-12-23T09:43:58Z",
+ "version": "2026.12.23-b8d36241d3e0",
+ "date": "2026-12-23T10:01:42Z",
  "entree": "index.html",
  "modules": [
   "NV_MODULE_Academie.html",
@@ -128,8 +128,8 @@
    "taille": 493193
   },
   "NV_MODULE_Copilote.html": {
-   "sha256": "ce2de180c5e3951d040da2d9056386cd26635953134cf320cb8057147d4f0d20",
-   "taille": 416256
+   "sha256": "db71ca96e969ad4253388b5420753d1e2823701530301ab577844e74724536ed",
+   "taille": 432356
   },
   "NV_MODULE_Cote.html": {
    "sha256": "8b50bab9acefe3865ac6e0a09a716adb400fc85094479492b63c9fbab34d3b28",
@@ -2415,45 +2415,45 @@
    "sha256": "14d0e1f2d2ed37bec5fbc15568e5b92a7bda8e9e9b5adf0ec288c7d1ad2560aa",
    "taille": 109821
   },
-  "langues/Copilote/ar.868a0da58d.js": {
-   "sha256": "868a0da58dd8a94f7c6ad0413d7d06f212ee23aa93db5a0a22c429d76af5d3e7",
-   "taille": 7377
+  "langues/Copilote/ar.cdddfceb97.js": {
+   "sha256": "cdddfceb97843ef30eb36e73b7f1ddcec0f27753fb1c1dc9ba2bff4da5c07717",
+   "taille": 9321
   },
-  "langues/Copilote/bm.50b454b4ae.js": {
-   "sha256": "50b454b4ae5694d3d2a8285017892940b8217254277e80c20ad0a2e2a33c4f99",
-   "taille": 6324
+  "langues/Copilote/bm.989fe7cc98.js": {
+   "sha256": "989fe7cc9894efa7acce638f2415a0ce76e1f1f2ae009944e40b6aa4172cd290",
+   "taille": 7993
   },
-  "langues/Copilote/en.9e58e3a580.js": {
-   "sha256": "9e58e3a580b609019dceaa0cf243f839b3ba98e16a269dac32423e753c58512d",
-   "taille": 6127
+  "langues/Copilote/en.419dae2861.js": {
+   "sha256": "419dae28616d8e9626856e30ffbf3668baa75d2c4ed9af3c1f0bf9edc689d544",
+   "taille": 7811
   },
-  "langues/Copilote/es.1bb41ece8c.js": {
-   "sha256": "1bb41ece8c2ae4eacb8296b949f988d53291f40b545b6a703f733e5d05e7870c",
-   "taille": 6350
+  "langues/Copilote/es.75b67c2fe4.js": {
+   "sha256": "75b67c2fe43880b8b45956c59ee0817d5e8a27e527b1a47054ca5f5c8a654849",
+   "taille": 8088
   },
-  "langues/Copilote/ha.9eb255dffd.js": {
-   "sha256": "9eb255dffd7853506420c35f83242866e3e5b80a3a527379570eb905eeb3f825",
-   "taille": 6194
+  "langues/Copilote/ha.76f1eff56b.js": {
+   "sha256": "76f1eff56b445f67aa0658414ca2e29ab8efc78dcbce633ec954b162fd06f13f",
+   "taille": 7811
   },
-  "langues/Copilote/ln.16b85272b8.js": {
-   "sha256": "16b85272b8218239a6ae8b0550117503e17a8a00566bfb1e0585b3fb5ac62a80",
-   "taille": 6351
+  "langues/Copilote/ln.b38323bed5.js": {
+   "sha256": "b38323bed5cdbebcc487fa53f3a4e84ae0ec7a61a4630537b1915143934b45dd",
+   "taille": 8027
   },
-  "langues/Copilote/pt.c37c08b3c3.js": {
-   "sha256": "c37c08b3c3b46309bfcdd90c64e2b492b8b3ae1571f210847602fea169800a45",
-   "taille": 6404
+  "langues/Copilote/pt.6cee79c87f.js": {
+   "sha256": "6cee79c87f15d07dd179dd3d7e29b768d7b0717a5ac4ce0a91a710b6410843cb",
+   "taille": 8178
   },
-  "langues/Copilote/sw.b0b6053671.js": {
-   "sha256": "b0b605367107cf2437f94627629895d5761565cc26cc6190072a666952e65728",
-   "taille": 6230
+  "langues/Copilote/sw.f9fcbe6829.js": {
+   "sha256": "f9fcbe6829086f776afffe34102a4868bbaa75cd707820c9995126bffb5a5d17",
+   "taille": 7913
   },
-  "langues/Copilote/wo.3d1e5a7858.js": {
-   "sha256": "3d1e5a7858a7bf8fcef5b100eec9646a53102fc0e0b02a36b1ed7353c36b3353",
-   "taille": 6069
+  "langues/Copilote/wo.999fbe90be.js": {
+   "sha256": "999fbe90be8a3fc7f1dcf8ec2c5757a52d36e5e14c3e35aad2d6f642a2fa385d",
+   "taille": 7706
   },
-  "langues/Copilote/yo.dcb094d61f.js": {
-   "sha256": "dcb094d61f909d10fdb672f974619842376f5bbf4b20fcf4092ad4aecebf0536",
-   "taille": 7318
+  "langues/Copilote/yo.ea8bc42b56.js": {
+   "sha256": "ea8bc42b56efe6169e123020b7c6ea117afc6575fb01205077979d993740e503",
+   "taille": 9252
   },
   "langues/Cote/ar.4f6da5c621.js": {
    "sha256": "4f6da5c6212e2b2187b84340e82e7fc37c4823f4abf5dce322c22b17ed7fb485",
