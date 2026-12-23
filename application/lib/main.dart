@@ -140,7 +140,7 @@ class _EcranNeuravidState extends State<EcranNeuravid> {
   /// l'application doit passer par le paiement de Google, sans exception dans nos pays). Ni dépôt ni achat de NVCoins
   /// dans l'application Android ; les retraits de gains restent. Fixé dans CETTE construction, jamais changé à distance :
   /// pour rouvrir, passer à false dans une version qui vend les NVCoins par Google Play Billing.
-  static const bool kSansAchatsAndroid = true;
+  static const bool kSansAchatsAndroid = false;
 
   List<UserScript> _scripts(String base) {
     final langue = WidgetsBinding.instance.platformDispatcher.locale.languageCode;
