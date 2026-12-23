@@ -1,6 +1,6 @@
 {
- "version": "2026.12.23-2d2ac45e4257",
- "date": "2026-12-23T14:10:03Z",
+ "version": "2026.12.23-a06cd7eceb47",
+ "date": "2026-12-23T14:36:34Z",
  "entree": "index.html",
  "modules": [
   "NV_MODULE_Academie.html",
@@ -108,8 +108,8 @@
    "taille": 908997
   },
   "NV_MODULE_Champions.html": {
-   "sha256": "64e3f3ecd19f61fb8f0108a72d716dda4314e7fc4034cca3d72e38fb557ac155",
-   "taille": 241477
+   "sha256": "3a62158cc6da8bfa964690862d41bf6d6bf62f614e231aede32acc1ab0178611",
+   "taille": 244117
   },
   "NV_MODULE_CinemaWorld.html": {
    "sha256": "43847dbef79fc3f84628c24ce32722e85d4db935dc450782a020f61606596ddb",
@@ -2239,45 +2239,45 @@
    "sha256": "096dd28e12b7be8a418d81fa3a147aef1c98281dc361a791719e021f33007270",
    "taille": 130474
   },
-  "langues/Champions/ar.277285a7fb.js": {
-   "sha256": "277285a7fba7453b44084d0f7d2c3553224f22363015da99bfeb64e848897d0c",
-   "taille": 25065
+  "langues/Champions/ar.446177c3ca.js": {
+   "sha256": "446177c3cada62e171268a6a4aadb18b9b9088d4cb5d0d2f2a9b92f7f8162aea",
+   "taille": 26421
   },
-  "langues/Champions/bm.812b482664.js": {
-   "sha256": "812b482664f9b7d5525c9568daf4bbbbc46d086f96efc6cc86946c2a88debb6e",
-   "taille": 21507
+  "langues/Champions/bm.c88dc7863f.js": {
+   "sha256": "c88dc7863f585e99c4aabc5886a0ad7326aeebaa6b3d83b0cae340acc5600087",
+   "taille": 22733
   },
-  "langues/Champions/en.5518ca91f1.js": {
-   "sha256": "5518ca91f127aa36976a0796266177a9fabdfddebcc7e38fae9a1baff1a1c5a3",
-   "taille": 20706
+  "langues/Champions/en.1aa7830e27.js": {
+   "sha256": "1aa7830e273a5178853cc5ca251c760672c40ddabdaa896385043e76fc607c8b",
+   "taille": 21855
   },
-  "langues/Champions/es.63e6305d6e.js": {
-   "sha256": "63e6305d6e1a4af77b60b103a2ea93943deef26898d4dd04ef65be3d6a606e31",
-   "taille": 22068
+  "langues/Champions/es.15c3dacc80.js": {
+   "sha256": "15c3dacc8072581057dfe88bfcaf1e3aeb9295d3941d85a54f41d78c2cfb6f4d",
+   "taille": 23244
   },
-  "langues/Champions/ha.e27b7112ba.js": {
-   "sha256": "e27b7112baeeabb12424d8e0ee3510e8092cb7d28d065f1d6de1054b0bf08366",
-   "taille": 21157
+  "langues/Champions/ha.2670ef835f.js": {
+   "sha256": "2670ef835f3d210ea0780c4ce215706c4afa81f49920011ece18420b2a6a9d4a",
+   "taille": 22341
   },
-  "langues/Champions/ln.ae7ab997f9.js": {
-   "sha256": "ae7ab997f9c7d5a4e7d4daaee5b85b51f21d59a98a244be6c4c23e03a87a6f04",
-   "taille": 21083
+  "langues/Champions/ln.e04cf7940d.js": {
+   "sha256": "e04cf7940dc320d213ec564f90936892f243597acfd950cbae5958e1f3992fce",
+   "taille": 22243
   },
-  "langues/Champions/pt.618e64135a.js": {
-   "sha256": "618e64135ad73b1c0983d9573dc2cd422deb0ee0588562d069fd9a8774f5f87b",
-   "taille": 21764
+  "langues/Champions/pt.a3b6a2b1ca.js": {
+   "sha256": "a3b6a2b1ca831b016b19c5d3e622fdaeac6a036f604bf09ed73ca9afcea47fb4",
+   "taille": 22963
   },
-  "langues/Champions/sw.b3aba92dba.js": {
-   "sha256": "b3aba92dba5fa9c950bdbb15cc29efa7d9ea189523c9336eb95c56ffbeffb611",
-   "taille": 20647
+  "langues/Champions/sw.eecf515600.js": {
+   "sha256": "eecf5156005fb5dd8d65292dc67a934651e0708051914f3a8f78baf84f09b06a",
+   "taille": 21814
   },
-  "langues/Champions/wo.f54b32404c.js": {
-   "sha256": "f54b32404c4c167fb0f21104e0294e79d18c018c5f60b04278a3353284d60fc1",
-   "taille": 20701
+  "langues/Champions/wo.d5e01574a4.js": {
+   "sha256": "d5e01574a4324361b3d6c4523170535151b11ecff00be5fd3ee654592d52a748",
+   "taille": 21857
   },
-  "langues/Champions/yo.3fbbcb4a7d.js": {
-   "sha256": "3fbbcb4a7dc437845c8b6578710b3d10da8154d3e8fd0e1ba99e163d76ed85b4",
-   "taille": 24755
+  "langues/Champions/yo.2cf99cb560.js": {
+   "sha256": "2cf99cb560bb1d787d1323eec071c8d80b2b90d07fdc5b2a2318019b2474f301",
+   "taille": 26080
   },
   "langues/CinemaWorld/ar.f3110db6d1.js": {
    "sha256": "f3110db6d1fa095efaf860a30327b1a1e0475a2ead092ddbe80c0a223b0f4234",
