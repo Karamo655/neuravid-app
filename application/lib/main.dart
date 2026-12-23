@@ -136,6 +136,11 @@ class _EcranNeuravidState extends State<EcranNeuravid> {
   /// ni achat de NVCoins dans l'application iPhone. Fixé dans CETTE construction, jamais changé à distance :
   /// pour rouvrir, passer à false dans une nouvelle version soumise à Apple avec ses achats intégrés déclarés.
   static const bool kSansAchatsIos = true;
+  /// Version Android sans achats (23 déc. 2026, règle de paiement de Google Play : une monnaie virtuelle vendue dans
+  /// l'application doit passer par le paiement de Google, sans exception dans nos pays). Ni dépôt ni achat de NVCoins
+  /// dans l'application Android ; les retraits de gains restent. Fixé dans CETTE construction, jamais changé à distance :
+  /// pour rouvrir, passer à false dans une version qui vend les NVCoins par Google Play Billing.
+  static const bool kSansAchatsAndroid = true;
 
   List<UserScript> _scripts(String base) {
     final langue = WidgetsBinding.instance.platformDispatcher.locale.languageCode;
@@ -147,7 +152,7 @@ if(!window.NV_LANG) window.NV_LANG = ${jsonEncode(langue)};
 window.NV_PLATEFORME = ${jsonEncode(Platform.isIOS ? 'ios' : 'android')};
 window.NV_MAGASIN = ${jsonEncode(Platform.isIOS ? 'app_store' : 'google_play')};
 window.NV_ACHATS_INTEGRES = ${Platform.isIOS ? 'true' : 'false'};
-window.NV_SANS_ACHATS = ${Platform.isIOS && kSansAchatsIos ? 'true' : 'false'};
+window.NV_SANS_ACHATS = ${(Platform.isIOS && kSansAchatsIos) || (Platform.isAndroid && kSansAchatsAndroid) ? 'true' : 'false'};
 ''',
         injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
       ),
