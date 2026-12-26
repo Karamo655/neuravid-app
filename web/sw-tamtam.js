@@ -345,3 +345,23 @@ self.addEventListener('fetch', function(ev){ var r = ev.request;
   }).catch(function(){ return fetch(r); }));
 });
 self.addEventListener('activate', function(e){ e.waitUntil(caches.keys().then(function(l){ return Promise.all(l.filter(function(k){ return k.indexOf('nv-videos-') === 0 && k !== NV_VIDEOS_CACHE; }).map(function(k){ return caches.delete(k); })); })); });
+
+/* ── Les pages des boutons de l'accueil, prêtes à l'avance (26 déc. 2026, demande de Karamo) ──
+   L'accueil demande, une fois au calme et sur un bon réseau, que le téléphone garde les pages que ses boutons ouvrent
+   (Iris, Le Direct, Baobab, le profil, La Forge, Palabre, La Boussole, Le Tam-tam) et leur langue. Un toucher les ouvre alors
+   tout de suite, depuis la copie vérifiée. Seulement les pages qui manquent ou qui ont changé ; l'une après l'autre ; 10 au plus. */
+var PREP = {en:false};
+self.addEventListener('message', function(e){ var m = e.data || {}; if(m.type !== 'nv_pages_preparer' || !Array.isArray(m.pages) || PREP.en || !bonReseau()) return;
+  var l = m.pages.filter(function(p){ return typeof p === 'string' && /^NV_MODULE_[A-Za-z_]{2,40}\.html$/.test(p); }).slice(0, 10), langue = typeof m.langue === 'string' && /^[a-z]{2}$/.test(m.langue) ? m.langue : null;
+  if(!l.length) return; PREP.en = true;
+  e.waitUntil(lireMaj().then(function(){ return caches.open(NV_PAGES_CACHE); }).then(function(c){
+    return l.reduce(function(p, f){ return p.then(function(){ var url = new URL(f, self.registration.scope).href;
+      return c.match(url).then(function(rep){ if(rep && annonce(f, rep.headers.get('X-NV-Sha')) === true) return;
+        return fetch(url, {cache:'no-cache', credentials:'same-origin'}).then(function(r){ if(!r.ok || r.type !== 'basic' || r.redirected) return;
+          var copie = r.clone(); return garder(NV_PAGES_CACHE, url, r).then(function(){ return copie.text(); }).then(function(tx){ return langueDe(tx, langue); }); }); }).catch(function(){}); }); }, Promise.resolve()); })
+  .catch(function(){}).then(function(){ PREP.en = false; })); });
+/* la langue choisie d'une page préparée (le français est dans la page) */
+function langueDe(texte, langue){ if(!langue || langue === 'fr') return; var m = /\/\*NVL\*\/(\{.*?\})\/\*NVL\*\//.exec(texte || ''), man; if(!m) return; try{ man = JSON.parse(m[1]); }catch(x){ return; }
+  if(!man || !man.l || !man.l[langue] || typeof man.b !== 'string') return; var url = new URL(man.b, self.registration.scope).href + man.l[langue].f;
+  return caches.open(NV_LANGUES_CACHE).then(function(c){ return c.match(url).then(function(d){ if(d) return;
+    return fetch(url, {credentials:'same-origin'}).then(function(r){ if(r.ok && r.type === 'basic' && !r.redirected) return garder(NV_LANGUES_CACHE, url, r); }); }); }).catch(function(){}); }
