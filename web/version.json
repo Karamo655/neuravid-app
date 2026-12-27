@@ -1,6 +1,6 @@
 {
- "version": "2026.12.27-a6ade2e80b8d",
- "date": "2026-12-27T01:37:42Z",
+ "version": "2026.12.27-8cb941a4b29e",
+ "date": "2026-12-27T04:23:29Z",
  "entree": "index.html",
  "modules": [
   "NV_MODULE_Academie.html",
@@ -100,8 +100,8 @@
    "taille": 652916
   },
   "NV_MODULE_CallUniverse.html": {
-   "sha256": "687ce5da5c1b7e7c12257996e476204dc4d6f7795d7bd74faad9bdadbe195972",
-   "taille": 853727
+   "sha256": "a12de746014a9d374c7cd9755b956b8d7c5a1039f70e8ada955a669bb177afe8",
+   "taille": 881403
   },
   "NV_MODULE_ChallengeUniverse.html": {
    "sha256": "4631245294e5f6efa32b3213d0064cee18b92ff6b3d8f5e7aa3bcbfc0ac813fa",
@@ -2183,45 +2183,45 @@
    "sha256": "0f6ae57c892b39e4c0f09742dff17ff060780516ec1f59b852accb698f0030ee",
    "taille": 87195
   },
-  "langues/CallUniverse/ar.8672b5b43d.js": {
-   "sha256": "8672b5b43d10bfd624938070903bcd286c93a3eda35374bec12150faf6db861e",
-   "taille": 116810
+  "langues/CallUniverse/ar.5292c944da.js": {
+   "sha256": "5292c944dafb21ded8851ca4e66f7ebf4bf3a86aed9b933e02a8255e97cb2858",
+   "taille": 119979
   },
-  "langues/CallUniverse/bm.8fd2935acc.js": {
-   "sha256": "8fd2935acca468e54dfb27851db8312b7cd1797fb69641ad53299eca7dbe07ca",
-   "taille": 99311
+  "langues/CallUniverse/bm.69d0514994.js": {
+   "sha256": "69d0514994809af240730946d870b75f594b986a665358cf922f2070d6013b42",
+   "taille": 101930
   },
-  "langues/CallUniverse/en.55a84940b3.js": {
-   "sha256": "55a84940b30b6f29a4ba9acd8f1c617ae4a436d81b9031f71a9db12b934b55fc",
-   "taille": 96472
+  "langues/CallUniverse/en.619aec901f.js": {
+   "sha256": "619aec901f3602fc16e4ba76e6c1e45079e5b22615057b4ab46216c12899b9ed",
+   "taille": 99021
   },
-  "langues/CallUniverse/es.7db641e199.js": {
-   "sha256": "7db641e199975d4fd682a4810909bc7ba5aa101732035b525f01200b1a351881",
-   "taille": 101030
+  "langues/CallUniverse/es.d9253f8be5.js": {
+   "sha256": "d9253f8be5caf7881bdb8403d8717d428b17e8f54062cd0358a548089ce4e97d",
+   "taille": 103614
   },
-  "langues/CallUniverse/ha.522af846b3.js": {
-   "sha256": "522af846b38e784a519c158d184d3eee7ac82a669e497fc2583e7f16df681d55",
-   "taille": 99504
+  "langues/CallUniverse/ha.64a023ff63.js": {
+   "sha256": "64a023ff63a4fc8d36fa73a8ec6870245c0b529801a5fd857490fe7414422b6e",
+   "taille": 102043
   },
-  "langues/CallUniverse/ln.a8e0a1f70e.js": {
-   "sha256": "a8e0a1f70e76409ec4e04a67451f3f82088c430b51ee310ff10f8215b24710a2",
-   "taille": 102510
+  "langues/CallUniverse/ln.7d01245a85.js": {
+   "sha256": "7d01245a85ed210f43c6207890ae3f5822d6af99e0c32c549daa92480f0a561f",
+   "taille": 105145
   },
-  "langues/CallUniverse/pt.ef9c564745.js": {
-   "sha256": "ef9c564745e245e301a18176d85e280bd45487c3d8ffc5498f6451605bf9ad71",
-   "taille": 101824
+  "langues/CallUniverse/pt.44fe60fa1a.js": {
+   "sha256": "44fe60fa1a530056c352dfd6caf5b484ce04ec307fc9e306dbb15706d82485a1",
+   "taille": 104405
   },
-  "langues/CallUniverse/sw.45bc9cda76.js": {
-   "sha256": "45bc9cda764b34b7d63ed8c0f674266b6c53783d497b797cefe67b934262cfb8",
-   "taille": 99125
+  "langues/CallUniverse/sw.057f277d81.js": {
+   "sha256": "057f277d81a86618691764377a974bd7e0c97417a5639333a22edded836b4169",
+   "taille": 101716
   },
-  "langues/CallUniverse/wo.b5d7e02eec.js": {
-   "sha256": "b5d7e02eecd6db229d1b0d76c9fce5824b9d63c3dbf1a873afbff4f6a07adbc8",
-   "taille": 98211
+  "langues/CallUniverse/wo.3c3bc528b3.js": {
+   "sha256": "3c3bc528b3fa827e3274d8a2adec8f0b5c0e42688464cc562c15a2c84b44429d",
+   "taille": 100697
   },
-  "langues/CallUniverse/yo.d0a54d1ba2.js": {
-   "sha256": "d0a54d1ba2a4b0fb077430e3dde15545908a4904bee05a4f6d5ac17895c499dd",
-   "taille": 117132
+  "langues/CallUniverse/yo.4895a2ffb8.js": {
+   "sha256": "4895a2ffb8c9d69b842dbd31f7d5c4d9450f7c4b10a3bb7c6cd11d0d9569d684",
+   "taille": 120122
   },
   "langues/ChallengeUniverse/ar.01375655ee.js": {
    "sha256": "01375655ee58a78661725c7dbf40744315f2e293a83e846d09a306729da97d44",

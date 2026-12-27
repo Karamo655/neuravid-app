@@ -32,6 +32,7 @@ import 'ecran.dart';
 import 'iris_natif.dart';
 import 'magasin.dart';
 import 'pont.dart';
+import 'repertoire.dart';
 import 'rideau.dart';
 
 const String kSite = String.fromEnvironment('NV_SITE', defaultValue: 'https://www.neuravid.com/');
@@ -152,6 +153,7 @@ if(!window.NV_LANG) window.NV_LANG = ${jsonEncode(langue)};
 window.NV_PLATEFORME = ${jsonEncode(Platform.isIOS ? 'ios' : 'android')};
 window.NV_MAGASIN = ${jsonEncode(Platform.isIOS ? 'app_store' : 'google_play')};
 window.NV_ACHATS_INTEGRES = ${Platform.isIOS ? 'true' : 'false'};
+window.NV_REPERTOIRE = true;
 window.NV_SANS_ACHATS = ${(Platform.isIOS && kSansAchatsIos) || (Platform.isAndroid && kSansAchatsAndroid) ? 'true' : 'false'};
 ''',
         injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
@@ -470,6 +472,7 @@ window.NV_SANS_ACHATS = ${(Platform.isIOS && kSansAchatsIos) || (Platform.isAndr
               c.addJavaScriptHandler(handlerName: 'nvJetonAppareil', callback: Alertes.instance.jeton);
               c.addJavaScriptHandler(handlerName: 'nvMagasin', callback: Magasin.instance.gerer);
               c.addJavaScriptHandler(handlerName: 'nvEcranEveille', callback: Ecran.instance.gerer);   // 20 déc. 2026 : écran allumé pendant la lecture
+              c.addJavaScriptHandler(handlerName: 'nvRepertoire', callback: Repertoire.instance.gerer);   // 27 déc. 2026 : mes contacts sur Palabre (après l'accord)
               c.addJavaScriptHandler(handlerName: 'nvEvent', callback: _evenement);
               c.addJavaScriptHandler(handlerName: 'nvEnregistrer', callback: _morceau);
               c.addJavaScriptHandler(handlerName: 'nvTelecharger', callback: _morceau);
