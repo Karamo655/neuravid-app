@@ -43,7 +43,9 @@ self.addEventListener('push', function(e){
   /* le pouls (si le serveur le joint : d.pouls = {n, niveau, raisons, compte}) est relayé aux pages ouvertes : la cloche bat tout de suite */
   var relais = d.pouls && typeof d.pouls === 'object' && typeof d.pouls.n === 'number' ? self.clients.matchAll({type:'window', includeUncontrolled:true}).then(function(l){ l.forEach(function(c){ c.postMessage({type:'nv_pouls', pouls:d.pouls}); }); }) : Promise.resolve();
   e.waitUntil(Promise.all([relais, self.registration.showNotification(titre || 'NEURAVID', {
-    body:texte, tag:id ? 'tt-' + id : undefined, renotify:false,
+    body:texte, tag:id ? 'tt-' + id : undefined, renotify:d.type === 'urgence',
+    /* v217 : l'alerte SOS d'un contact reste à l'écran et vibre longtemps (jamais silencieuse) */
+    requireInteraction:d.type === 'urgence' || undefined, vibrate:d.type === 'urgence' ? [900, 300, 900, 300, 900, 300, 900] : undefined,
     icon:/^https:\/\//.test(d.icone || '') ? d.icone : undefined,
     data:{id:id}, timestamp:typeof d.at === 'number' ? d.at : Date.now()
   })]));
