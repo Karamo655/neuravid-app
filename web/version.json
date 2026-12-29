@@ -1,6 +1,6 @@
 {
- "version": "2026.12.29-d69a61fb84a8",
- "date": "2026-12-29T23:16:05Z",
+ "version": "2026.12.29-bc86af4b8805",
+ "date": "2026-12-29T23:40:22Z",
  "entree": "index.html",
  "modules": [
   "NV_MODULE_Academie.html",
@@ -176,12 +176,12 @@
    "taille": 2396238
   },
   "NV_MODULE_Live.html": {
-   "sha256": "f6aea53e31ccc8f93ebb205c724acb42a5c7cabeff673a8fd1be9c2566343236",
-   "taille": 1134891
+   "sha256": "47ed15c16daf44471d876c5af75d187e1036916cd46919c4472e722e49eea4f4",
+   "taille": 1134917
   },
   "NV_MODULE_Live_leger.html": {
-   "sha256": "b3828815d8ca5f586f37fef3f6d72fd2aacaa5e668ae652861bc8de21d30da49",
-   "taille": 1134915
+   "sha256": "1680b13bb6dbd42d3efddce2e49d8d1940b4965438d5162fd5915e7be15b971e",
+   "taille": 1134941
   },
   "NV_MODULE_LoveUniverse.html": {
    "sha256": "1479707f98be863b23f1fa6d112c72b2905aa5bbe7b4247535f1605a99478157",
@@ -264,8 +264,8 @@
    "taille": 126448
   },
   "NV_MODULE_SansFrontieres.html": {
-   "sha256": "946dbf42c2fb1fd0e04ef50bc12e24d9b476865a8f60ae95d5e21a650ec11380",
-   "taille": 206921
+   "sha256": "e06c951dcf27a0bb6f157e0157d15b588ba9f60e27a3f0496021c5a1d934f969",
+   "taille": 206954
   },
   "NV_MODULE_Savoir.html": {
    "sha256": "90720245f0828c11c11b9570a9d447512d89f2bfb7d00b85eb7db0ed8c09cb08",
@@ -276,8 +276,8 @@
    "taille": 571893
   },
   "NV_MODULE_Souvenirs.html": {
-   "sha256": "327dd745d8420443a9adcbbf3fa8f8632bb11cf6ab8763778385a09ae52b6921",
-   "taille": 187996
+   "sha256": "65d1a8dc3ec8bc0e10d5b6d0cafd0e063f85ef3bc656606aea3d0a18bf63c4f7",
+   "taille": 192089
   },
   "NV_MODULE_StoryUniverse.html": {
    "sha256": "86d589e5b897addf339f4b8254dc9b70216f62768017ea55bbae4bff11ae38c7",
