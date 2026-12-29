@@ -1,6 +1,6 @@
 {
- "version": "2026.12.29-8efbc3e23b24",
- "date": "2026-12-29T11:30:40Z",
+ "version": "2026.12.29-44b9ba2e1d4f",
+ "date": "2026-12-29T11:44:29Z",
  "entree": "index.html",
  "modules": [
   "NV_MODULE_Academie.html",
@@ -168,7 +168,7 @@
    "taille": 339701
   },
   "NV_MODULE_Home.html": {
-   "sha256": "1259129baa6243dd6db4e817d8f6bf3cfa1535b27a4ca2fe4d684b2ed994f45a",
+   "sha256": "70499e4694d54435e2499ace761146528b7178612a05a486bad202397409c8e9",
    "taille": 1416709
   },
   "NV_MODULE_Iris.html": {
