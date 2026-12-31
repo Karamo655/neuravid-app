@@ -1,6 +1,6 @@
 {
- "version": "2026.12.30-b9d856b69a14",
- "date": "2026-12-30T23:18:05Z",
+ "version": "2026.12.31-eb3dd905f358",
+ "date": "2026-12-31T01:04:31Z",
  "entree": "index.html",
  "modules": [
   "NV_MODULE_Academie.html",
@@ -76,8 +76,8 @@
    "taille": 195959
   },
   "NV_MODULE_Arena.html": {
-   "sha256": "14c78f586463cc42cecb2ef3f3c30bf84cc79f011e584b7a86590c9f37b69a78",
-   "taille": 1255533
+   "sha256": "0d49fff7e5f008cb98b2bbdec9f6fcec31c0e0baa1c702dcf2da59e47dc1b317",
+   "taille": 1269904
   },
   "NV_MODULE_ArenaArts.html": {
    "sha256": "d3bbc31c7fc5177893a14f0683b41ba14e2d1a64cd52dce8f3f3feaf88bdf5fb",
@@ -2031,21 +2031,21 @@
    "sha256": "ca174ae9f1ca756bf675b94e21bc3a9911bc682e81c7ed4affb1f89f25e5d104",
    "taille": 19560
   },
-  "langues/Arena/ar.37c348ec33.js": {
-   "sha256": "37c348ec334ab26c219058a1120fa5afaf8dcfc615627893b0b2008be8a7b5e0",
-   "taille": 210985
+  "langues/Arena/ar.f2d642a2ce.js": {
+   "sha256": "f2d642a2ce4d61391f578ad739ee8408ad1c4c6423acbe57d0ba88b68d09ef2d",
+   "taille": 212854
   },
-  "langues/Arena/en.3c82cd004c.js": {
-   "sha256": "3c82cd004c6f69f287282631680fc94519d65500647ff1f23d22bb1ffdc10165",
-   "taille": 179657
+  "langues/Arena/en.91b329065c.js": {
+   "sha256": "91b329065c650b70018d435d9f11cea9c3a929ee8ce2d9f7ba06653d5b4950bc",
+   "taille": 181252
   },
-  "langues/Arena/es.2b6c6cc4e5.js": {
-   "sha256": "2b6c6cc4e5a813ea1632ab4902ea9f12813797336d2092a897c6425459ee3e47",
-   "taille": 186695
+  "langues/Arena/es.066420f948.js": {
+   "sha256": "066420f9484a1be060343800248ba424f05d74f2f56fcde693b84fb456e5aa04",
+   "taille": 188363
   },
-  "langues/Arena/pt.0b56e4d40b.js": {
-   "sha256": "0b56e4d40b67cfefc88cd976b72e89a85ff2ee2da3c1ad70aa35086a1ef71290",
-   "taille": 187687
+  "langues/Arena/pt.e09ead256b.js": {
+   "sha256": "e09ead256bc74a35892221b433f479228723bde1483702308a031065adfd26dc",
+   "taille": 189353
   },
   "langues/ArenaArts/ar.acd9258f57.js": {
    "sha256": "acd9258f5721f433829850f33a3ed366129855fd575fc6cc0bca6d8d96446d65",
