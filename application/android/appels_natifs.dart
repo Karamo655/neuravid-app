@@ -50,8 +50,6 @@ class AppelsNatifs {
       handle: 'Palabre',
       type: video ? 1 : 0,
       duration: 45000,
-      textAccept: null,
-      textDecline: null,
       extra: <String, dynamic>{
         'appel': appel,
         'personne': (d['personne'] ?? '').toString(),
@@ -78,17 +76,24 @@ class AppelsNatifs {
     _ouvrir = ouvrir;
     if (_ecoute) return;
     _ecoute = true;
-    FlutterCallkitIncoming.onEvent.listen((CallEvent? e) {
-      if (e == null) return;
-      final corps = e.body is Map ? Map<String, dynamic>.from(e.body as Map) : <String, dynamic>{};
-      final extra = corps['extra'] is Map ? Map<String, dynamic>.from(corps['extra'] as Map) : <String, dynamic>{};
+    // flutter_callkit_incoming 3.1.6 : chaque événement est une classe (CallEventActionCallAccept…) qui porte callKitParams
+    FlutterCallkitIncoming.onEvent.listen((e) {
+      final accepte = e is CallEventActionCallAccept;
+      final refuse = e is CallEventActionCallDecline;
+      if (!accepte && !refuse) return;
+      Map<String, dynamic> extra = <String, dynamic>{};
+      try {
+        final dynamic p = (e as dynamic).callKitParams;
+        final dynamic x = p?.extra;
+        if (x is Map) extra = Map<String, dynamic>.from(x);
+      } catch (_) {}
       final appel = (extra['appel'] ?? '').toString();
       if (!_reAppel.hasMatch(appel)) return;
-      if (e.event == Event.actionCallAccept) {
+      if (accepte) {
         _ouvrir?.call(chemin(appel));
         // l'appel vit dans Palabre : l'écran du téléphone se retire une fois la page ouverte
         Future<void>.delayed(const Duration(seconds: 3), () { FlutterCallkitIncoming.endCall(uuid(appel)).catchError((_) {}); });
-      } else if (e.event == Event.actionCallDecline) {
+      } else {
         unawaited(refuser(appel, (extra['personne'] ?? '').toString(), (extra['refus'] ?? '').toString()));
       }
     });
@@ -96,11 +101,17 @@ class AppelsNatifs {
     try {
       final actifs = await FlutterCallkitIncoming.activeCalls();
       if (actifs is List) {
-        for (final c in actifs) {
-          if (c is! Map) continue;
-          final extra = c['extra'] is Map ? Map<String, dynamic>.from(c['extra'] as Map) : <String, dynamic>{};
+        for (final dynamic c in actifs) {
+          Map<String, dynamic> extra = <String, dynamic>{};
+          bool accepte = false;
+          if (c is CallKitParams) {
+            if (c.extra != null) extra = Map<String, dynamic>.from(c.extra!);
+            accepte = c.isAccepted;
+          } else if (c is Map) {
+            if (c['extra'] is Map) extra = Map<String, dynamic>.from(c['extra'] as Map);
+            accepte = c['isAccepted'] == true || c['accepted'] == true;
+          }
           final appel = (extra['appel'] ?? '').toString();
-          final accepte = c['isAccepted'] == true || c['accepted'] == true;
           if (_reAppel.hasMatch(appel) && accepte) {
             Future<void>.delayed(const Duration(milliseconds: 1500), () => _ouvrir?.call(chemin(appel)));
             break;
