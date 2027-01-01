@@ -75,28 +75,28 @@
   /* 5. (22 nov. 2026) Les alertes de l'application : l'application donne son jeton Firebase par
         window.NVAppareilJeton(jeton, 'android'|'ios') ; la page l'enregistre au serveur avec la session ouverte, pour que
         les appels de Palabre sonnent même NEURAVID fermé. Rien n'est envoyé sans session ni sans serveur. */
-  var APP = {jeton:null, plateforme:'android'};
+  var APP = {jeton:null, plateforme:'android', natifs:false};
   function enregistrerAppareil(){
     var api = String(window.NV_API_BASE || '').replace(/\/+$/, ''), tk = window.NV_TOKEN, u = window.NV_USER || {};
     if(!APP.jeton || !/^https:\/\//.test(api) || !tk) return;
     var cle = 'nv_appareil|' + (u.id || '') + '|' + api, deja = null;
     try{ deja = JSON.parse(localStorage.getItem(cle) || 'null'); }catch(e){ deja = null; }
-    if(deja && deja.j === APP.jeton && Date.now() - deja.at < 86400000) return;
+    if(deja && deja.j === APP.jeton && deja.n === APP.natifs && Date.now() - deja.at < 86400000) return;
     fetch(api + '/v1/notifications/appareil', {method:'POST', mode:'cors', headers:{'Content-Type':'application/json', Authorization:'Bearer ' + tk},
-      body:JSON.stringify({jeton:APP.jeton, plateforme:APP.plateforme, langue:String(window.NV_LANGUE_UI || document.documentElement.lang || 'fr').slice(0, 2)})})
-      .then(function(r){ if(r.ok){ try{ localStorage.setItem(cle, JSON.stringify({j:APP.jeton, at:Date.now()})); }catch(e){ /* rien */ } } })
+      body:JSON.stringify({jeton:APP.jeton, plateforme:APP.plateforme, appelsNatifs:APP.natifs === true, langue:String(window.NV_LANGUE_UI || document.documentElement.lang || 'fr').slice(0, 2)})})
+      .then(function(r){ if(r.ok){ try{ localStorage.setItem(cle, JSON.stringify({j:APP.jeton, n:APP.natifs, at:Date.now()})); }catch(e){ /* rien */ } } })
       .catch(function(){ /* réessayé à la page suivante */ });
   }
-  window.NVAppareilJeton = function(jeton, plateforme){
+  window.NVAppareilJeton = function(jeton, plateforme, natifs){
     if(typeof jeton !== 'string' || jeton.length < 20 || jeton.length > 4096) return false;
-    APP.jeton = jeton; APP.plateforme = plateforme === 'ios' ? 'ios' : 'android';
+    APP.jeton = jeton; APP.plateforme = plateforme === 'ios' ? 'ios' : 'android'; if(natifs != null) APP.natifs = natifs === true && APP.plateforme === 'android';
     if(document.readyState === 'complete') enregistrerAppareil(); else window.addEventListener('load', enregistrerAppareil);
     return true;
   };
   /* v131 : la question des alertes n'est posée qu'à une personne connectée (jamais au premier lancement, sans contexte) */
   function demanderJeton(){
     if(!window.NV_TOKEN) return;
-    appel('nvJetonAppareil', {}).then(function(r){ if(r && typeof r.jeton === 'string') window.NVAppareilJeton(r.jeton, r.plateforme); }).catch(function(){ /* application sans alertes */ });
+    appel('nvJetonAppareil', {}).then(function(r){ if(r && typeof r.jeton === 'string') window.NVAppareilJeton(r.jeton, r.plateforme, r.appelsNatifs === true); }).catch(function(){ /* application sans alertes */ });
   }
   if(document.readyState === 'complete') setTimeout(demanderJeton, 1500); else window.addEventListener('load', function(){ setTimeout(demanderJeton, 1500); });
 })();

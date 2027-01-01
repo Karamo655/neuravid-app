@@ -28,6 +28,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'alertes.dart';
+import 'audio_appel.dart';
 import 'ecran.dart';
 import 'iris_natif.dart';
 import 'magasin.dart';
@@ -471,7 +472,8 @@ window.NV_SANS_ACHATS = ${(Platform.isIOS && kSansAchatsIos) || (Platform.isAndr
               if (Platform.isAndroid) c.addJavaScriptHandler(handlerName: 'nvIrisNatif', callback: IrisNatif.instance.gerer);
               c.addJavaScriptHandler(handlerName: 'nvJetonAppareil', callback: Alertes.instance.jeton);
               c.addJavaScriptHandler(handlerName: 'nvMagasin', callback: Magasin.instance.gerer);
-              c.addJavaScriptHandler(handlerName: 'nvEcranEveille', callback: Ecran.instance.gerer);   // 20 déc. 2026 : écran allumé pendant la lecture
+              c.addJavaScriptHandler(handlerName: 'nvEcranEveille', callback: Ecran.instance.gerer);
+              c.addJavaScriptHandler(handlerName: 'nvAudioAppel', callback: AudioAppel.instance.gerer);   // 1er janv. 2027 : le son des appels (écho, oreille, haut-parleur)   // 20 déc. 2026 : écran allumé pendant la lecture
               c.addJavaScriptHandler(handlerName: 'nvRepertoire', callback: Repertoire.instance.gerer);   // 27 déc. 2026 : mes contacts sur Palabre (après l'accord)
               c.addJavaScriptHandler(handlerName: 'nvEvent', callback: _evenement);
               c.addJavaScriptHandler(handlerName: 'nvEnregistrer', callback: _morceau);

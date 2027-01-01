@@ -11,12 +11,27 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
+import 'appels_natifs.dart';
+
 const String _kProjet = String.fromEnvironment('NV_FIREBASE_PROJET');
 const String _kExpediteur = String.fromEnvironment('NV_FIREBASE_EXPEDITEUR');
 const String _kCleAndroid = String.fromEnvironment('NV_FIREBASE_CLE_ANDROID');
 const String _kAppliAndroid = String.fromEnvironment('NV_FIREBASE_APPLI_ANDROID');
 const String _kCleIos = String.fromEnvironment('NV_FIREBASE_CLE_IOS');
 const String _kAppliIos = String.fromEnvironment('NV_FIREBASE_APPLI_IOS');
+
+/// v228 : reçu par Firebase quand NEURAVID est en arrière-plan ou fermé (un traitement à part, sans la page).
+/// Seul l'appel entrant (message de données) demande quelque chose : l'écran d'appel du téléphone (Android).
+/// Les messages et les autres alertes ont leur propre son, montrés par le téléphone lui-même.
+@pragma('vm:entry-point')
+Future<void> alerteEnArrierePlan(RemoteMessage m) async {
+  final o = Alertes.optionsFirebase;
+  if (o == null) return;
+  try {
+    if (Firebase.apps.isEmpty) await Firebase.initializeApp(options: o);
+  } catch (_) {/* déjà ouvert */}
+  await AppelsNatifs.recevoir(m.data);
+}
 
 class Alertes {
   Alertes._();
@@ -25,6 +40,8 @@ class Alertes {
   bool _pret = false;
   bool get actives => _pret;
   void Function(String chemin)? _ouvrir;
+
+  static FirebaseOptions? get optionsFirebase => instance._options;
 
   FirebaseOptions? get _options {
     final ios = Platform.isIOS;
@@ -50,8 +67,20 @@ class Alertes {
     final o = _options;
     if (o == null) return;
     try {
+      FirebaseMessaging.onBackgroundMessage(alerteEnArrierePlan);
       await Firebase.initializeApp(options: o);
       final m = FirebaseMessaging.instance;
+      // v228 : l'application ouverte sur une autre page que Palabre : l'appel sonne quand même, en plein écran
+      FirebaseMessaging.onMessage.listen((r) async {
+        final ty = (r.data['type'] ?? '').toString();
+        if (ty != 'appel_entrant' && ty != 'appel_fin') return;
+        if (ty == 'appel_entrant') {
+          final u = (await controleur?.getUrl())?.toString() ?? '';
+          if (u.contains('NV_MODULE_CallUniverse')) return; // Palabre ouvert sonne déjà lui-même
+        }
+        await AppelsNatifs.recevoir(r.data);
+      });
+      unawaited(AppelsNatifs.instance.demarrer((c) => _ouvrir?.call(c)));
       // l'application ouverte : l'alerte se montre quand même (comme les autres applications)
       await m.setForegroundNotificationPresentationOptions(alert: true, badge: true, sound: true);
       FirebaseMessaging.onMessageOpenedApp.listen((r) => _ouvrir?.call(cible(r.data)));
@@ -77,7 +106,8 @@ class Alertes {
     final c = controleur;
     if (c == null) return;
     final pf = Platform.isIOS ? 'ios' : 'android';
-    c.evaluateJavascript(source: 'window.NVAppareilJeton && window.NVAppareilJeton(' + _js(t) + ", '" + pf + "')");
+    final nat = Platform.isAndroid && AppelsNatifs.disponible ? 'true' : 'false';
+    c.evaluateJavascript(source: 'window.NVAppareilJeton && window.NVAppareilJeton(' + _js(t) + ", '" + pf + "', " + nat + ')');
   }
 
   static String _js(String s) => "'" + s.replaceAll('\\', '\\\\').replaceAll("'", "\\'") + "'";
@@ -99,7 +129,8 @@ class Alertes {
       }
       final t = await m.getToken();
       if (t == null || t.length < 20) return null;
-      return {'jeton': t, 'plateforme': Platform.isIOS ? 'ios' : 'android'};
+      // v228 : Android montre l'écran d'appel lui-même (le serveur lui envoie l'appel sans texte visible)
+      return {'jeton': t, 'plateforme': Platform.isIOS ? 'ios' : 'android', 'appelsNatifs': Platform.isAndroid && AppelsNatifs.disponible};
     } catch (_) {
       return null;
     }

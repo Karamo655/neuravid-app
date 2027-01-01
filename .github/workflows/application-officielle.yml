@@ -109,9 +109,10 @@ jobs:
           flutter create --org "${{ needs.reglages.outputs.org }}" --project-name "${{ needs.reglages.outputs.projet }}" --platforms android projet
           cp application/lib/*.dart projet/lib/
           cp application/android/magasin_android.dart projet/lib/magasin.dart   # 20 déc. 2026 : aucun achat intégré sur Android (pas de Play Billing)
+          cp application/android/appels_natifs.dart projet/lib/appels_natifs.dart   # 1er janv. 2027 : l'écran d'appel du téléphone (Android)
           rm -rf projet/test && cp -r application/test projet/test
           mkdir -p projet/assets && cp application/pont.js projet/assets/pont.js
-          cd projet && flutter pub add flutter_inappwebview:^6.1.5 permission_handler:^11.3.1 url_launcher:^6.3.0 share_plus:^10.1.4 gal:^2.3.1 path_provider:^2.1.5 firebase_core:^3.15.2 firebase_messaging:^15.2.10 wakelock_plus flutter_contacts:^1.1.9
+          cd projet && flutter pub add flutter_inappwebview:^6.1.5 permission_handler:^11.3.1 url_launcher:^6.3.0 share_plus:^10.1.4 gal:^2.3.1 path_provider:^2.1.5 firebase_core:^3.15.2 firebase_messaging:^15.2.10 wakelock_plus flutter_contacts:^1.1.9 flutter_callkit_incoming:^3.1.6 crypto:^3.0.6
       - name: Essais du pont (Dart)
         run: cd projet && flutter test
       - name: Embarquer le site (copie hors connexion)
@@ -132,7 +133,7 @@ jobs:
           nom = os.environ['NOM']
           m = 'projet/android/app/src/main/AndroidManifest.xml'; s = open(m, encoding='utf8').read()
           perms = ''.join('    <uses-permission android:name="android.permission.%s"/>\n' % p for p in
-                          ['INTERNET', 'CAMERA', 'RECORD_AUDIO', 'MODIFY_AUDIO_SETTINGS', 'ACCESS_COARSE_LOCATION', 'ACCESS_FINE_LOCATION', 'VIBRATE', 'READ_CONTACTS'])
+                          ['INTERNET', 'CAMERA', 'RECORD_AUDIO', 'MODIFY_AUDIO_SETTINGS', 'ACCESS_COARSE_LOCATION', 'ACCESS_FINE_LOCATION', 'VIBRATE', 'READ_CONTACTS', 'POST_NOTIFICATIONS', 'USE_FULL_SCREEN_INTENT', 'WAKE_LOCK'])
           # enregistrer une vidéo dans la galerie sur Android 7 à 9 (au-delà, aucune autorisation n'est demandée)
           perms += '    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29"/>\n'
           perms += '    <uses-feature android:name="android.hardware.camera" android:required="false"/>\n    <uses-feature android:name="android.hardware.microphone" android:required="false"/>\n'

@@ -2,14 +2,71 @@
 // la même que celle de Flutter, plus le lecteur natif d'Iris (IRIS ULTRA, étape 5), éteint tant que la page ne le demande pas.
 package __PAQUET__
 
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.content.Context
+import android.media.AudioAttributes
+import android.media.AudioDeviceInfo
+import android.media.AudioManager
+import io.flutter.plugin.common.MethodChannel
+import android.media.RingtoneManager
+import android.os.Build
+import android.os.Bundle
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import com.neuravid.iris.IrisPlugin
 
 class MainActivity : FlutterActivity() {
+    // 1er janv. 2027 : les canaux d'alerte avec leur son (messages, appels, le reste), comme les autres applications.
+    // Le serveur choisit le canal (channel_id) ; le téléphone sonne même écran éteint et NEURAVID fermé.
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val nm = getSystemService(NotificationManager::class.java)
+            val son = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION_COMMUNICATION_INSTANT)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()
+            val sonnerie = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION_RINGTONE)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()
+            val messages = NotificationChannel("nv_messages", "Messages Palabre", NotificationManager.IMPORTANCE_HIGH).apply {
+                setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION), son); enableVibration(true)
+            }
+            val appels = NotificationChannel("nv_appels", "Appels Palabre", NotificationManager.IMPORTANCE_HIGH).apply {
+                setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE), sonnerie); enableVibration(true)
+            }
+            val general = NotificationChannel("nv_general", "NEURAVID", NotificationManager.IMPORTANCE_DEFAULT)
+            nm?.createNotificationChannels(listOf(messages, appels, general))
+        }
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         IrisPlugin.attacher(this, flutterEngine)
+        // 1er janv. 2027 : le son des appels de Palabre (mode communication : écho retiré par le téléphone, oreille ou haut-parleur)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "neuravid/audio").setMethodCallHandler { appel, resultat ->
+            if (appel.method != "appel") { resultat.notImplemented(); return@setMethodCallHandler }
+            try {
+                val am = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+                val actif = appel.argument<Boolean>("actif") == true
+                val hp = appel.argument<Boolean>("hautParleur") == true
+                if (actif) {
+                    am.mode = AudioManager.MODE_IN_COMMUNICATION
+                    if (Build.VERSION.SDK_INT >= 31) {
+                        val voulu = if (hp) AudioDeviceInfo.TYPE_BUILTIN_SPEAKER else AudioDeviceInfo.TYPE_BUILTIN_EARPIECE
+                        val casque = am.availableCommunicationDevices.firstOrNull { it.type == AudioDeviceInfo.TYPE_WIRED_HEADSET ||
+                            it.type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO || it.type == AudioDeviceInfo.TYPE_USB_HEADSET || it.type == AudioDeviceInfo.TYPE_BLE_HEADSET }
+                        val d = casque ?: am.availableCommunicationDevices.firstOrNull { it.type == voulu }
+                        if (d != null) am.setCommunicationDevice(d)
+                    } else {
+                        @Suppress("DEPRECATION")
+                        am.isSpeakerphoneOn = hp && !am.isWiredHeadsetOn
+                    }
+                } else {
+                    if (Build.VERSION.SDK_INT >= 31) am.clearCommunicationDevice() else { @Suppress("DEPRECATION") am.isSpeakerphoneOn = false }
+                    am.mode = AudioManager.MODE_NORMAL
+                }
+                resultat.success(true)
+            } catch (e: Exception) { resultat.success(false) }
+        }
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
